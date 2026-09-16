@@ -296,65 +296,34 @@ router.get('/callback', async (req, res) => {
 
     const installation = await installationResponse.json();
 
-    // Save or update installation in database
-    const { data: existingInstallation, error: checkError } = await supabase
+    // Save or update installation in database using upsert on installation_id
+    const { error: upsertError } = await supabase
       .from('github_installations')
-      .select('id')
-      .eq('user_id', user_id)
-      .eq('installation_id', installation_id)
-      .single();
+      .upsert({
+        user_id,
+        installation_id: installation.id,
+        account_id: installation.account.id,
+        account_login: installation.account.login,
+        account_type: installation.account.type,
+        app_id: installation.app_id,
+        target_type: installation.target_type,
+        permissions: installation.permissions,
+        events: installation.events,
+        single_file_name: installation.single_file_name,
+        repository_selection: installation.repository_selection,
+        access_tokens_url: installation.access_tokens_url,
+        repositories_url: installation.repositories_url,
+        html_url: installation.html_url,
+        suspended_at: installation.suspended_at,
+        suspended_by: installation.suspended_by,
+        updated_at: new Date().toISOString()
+      }, {
+        onConflict: 'installation_id'
+      });
 
-    if (checkError && checkError.code !== 'PGRST116') {
-      throw checkError;
-    }
-
-    if (existingInstallation) {
-      const { error: updateError } = await supabase
-        .from('github_installations')
-        .update({
-          account_id: installation.account.id,
-          account_login: installation.account.login,
-          account_type: installation.account.type,
-          app_id: installation.app_id,
-          target_type: installation.target_type,
-          permissions: installation.permissions,
-          events: installation.events,
-          single_file_name: installation.single_file_name,
-          repository_selection: installation.repository_selection,
-          access_tokens_url: installation.access_tokens_url,
-          repositories_url: installation.repositories_url,
-          html_url: installation.html_url,
-          suspended_at: installation.suspended_at,
-          suspended_by: installation.suspended_by,
-          updated_at: new Date().toISOString()
-        })
-        .eq('id', existingInstallation.id);
-      if (updateError) throw updateError;
-    } else {
-      const { error: insertError } = await supabase
-        .from('github_installations')
-        .insert({
-          user_id,
-          installation_id: installation.id,
-          account_id: installation.account.id,
-          account_login: installation.account.login,
-          account_type: installation.account.type,
-          app_id: installation.app_id,
-          target_type: installation.target_type,
-          permissions: installation.permissions,
-          events: installation.events,
-          single_file_name: installation.single_file_name,
-          repository_selection: installation.repository_selection,
-          access_tokens_url: installation.access_tokens_url,
-          repositories_url: installation.repositories_url,
-          html_url: installation.html_url,
-          suspended_at: installation.suspended_at,
-          suspended_by: installation.suspended_by
-        });
-    if (insertError) {
-      console.error('[GitHub Callback] Installation insert error:', insertError);
-      throw new Error(`Database error saving installation: ${insertError.message}`);
-    }
+    if (upsertError) {
+      console.error('[GitHub Callback] Installation upsert error:', upsertError);
+      throw new Error(`Database error saving installation: ${upsertError.message}`);
     }
 
     // Upsert onboarding status so it works whether row pre-exists or not
@@ -418,66 +387,34 @@ router.post('/callback', async (req, res) => {
     
     const installation = await installationResponse.json();
     
-    // Save installation to database
-    const { data: existingInstallation, error: checkError } = await supabase
+    // Save or update installation in database using upsert on installation_id
+    const { error: upsertError } = await supabase
       .from('github_installations')
-      .select('id')
-      .eq('user_id', user_id)
-      .eq('installation_id', installation_id)
-      .single();
-    
-    if (checkError && checkError.code !== 'PGRST116') {
-      throw checkError;
-    }
-    
-    if (existingInstallation) {
-      // Update existing installation
-      const { error: updateError } = await supabase
-        .from('github_installations')
-        .update({
-          account_id: installation.account.id,
-          account_login: installation.account.login,
-          account_type: installation.account.type,
-          app_id: installation.app_id,
-          target_type: installation.target_type,
-          permissions: installation.permissions,
-          events: installation.events,
-          single_file_name: installation.single_file_name,
-          repository_selection: installation.repository_selection,
-          access_tokens_url: installation.access_tokens_url,
-          repositories_url: installation.repositories_url,
-          html_url: installation.html_url,
-          suspended_at: installation.suspended_at,
-          suspended_by: installation.suspended_by,
-          updated_at: new Date().toISOString()
-        })
-        .eq('id', existingInstallation.id);
-      
-      if (updateError) throw updateError;
-    } else {
-      // Create new installation
-      const { error: insertError } = await supabase
-        .from('github_installations')
-        .insert({
-          user_id,
-          installation_id: installation.id,
-          account_id: installation.account.id,
-          account_login: installation.account.login,
-          account_type: installation.account.type,
-          app_id: installation.app_id,
-          target_type: installation.target_type,
-          permissions: installation.permissions,
-          events: installation.events,
-          single_file_name: installation.single_file_name,
-          repository_selection: installation.repository_selection,
-          access_tokens_url: installation.access_tokens_url,
-          repositories_url: installation.repositories_url,
-          html_url: installation.html_url,
-          suspended_at: installation.suspended_at,
-          suspended_by: installation.suspended_by
-        });
-      
-      if (insertError) throw insertError;
+      .upsert({
+        user_id,
+        installation_id: installation.id,
+        account_id: installation.account.id,
+        account_login: installation.account.login,
+        account_type: installation.account.type,
+        app_id: installation.app_id,
+        target_type: installation.target_type,
+        permissions: installation.permissions,
+        events: installation.events,
+        single_file_name: installation.single_file_name,
+        repository_selection: installation.repository_selection,
+        access_tokens_url: installation.access_tokens_url,
+        repositories_url: installation.repositories_url,
+        html_url: installation.html_url,
+        suspended_at: installation.suspended_at,
+        suspended_by: installation.suspended_by,
+        updated_at: new Date().toISOString()
+      }, {
+        onConflict: 'installation_id'
+      });
+
+    if (upsertError) {
+      console.error('[GitHub POST Callback] Installation upsert error:', upsertError);
+      throw new Error(`Database error saving installation: ${upsertError.message}`);
     }
     
     // Update user onboarding status
