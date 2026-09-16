@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment variables (NEVER commit these)
+.env
+.env.local
+.env.*.local
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Vite
+vite.config.ts.*
+
+# Server public (built assets)
+server/public/
+
+# Archives
+*.tar.gz
+
+# Logs
+*.log
+npm-debug.log*
+
+# Local test artifacts
+server/local_test/
+server/local_test_output.patch
