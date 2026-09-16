@@ -588,7 +588,7 @@ router.post('/repositories/select', async (req, res) => {
       
       const { error: insertError } = await supabase
         .from('github_repositories')
-        .insert(repoInserts);
+        .upsert(repoInserts, { onConflict: 'installation_id, github_repo_id' });
       
       if (insertError) {
         console.error('[Repositories Select] Upsert error:', insertError);
