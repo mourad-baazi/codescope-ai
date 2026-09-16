@@ -1,41 +1,28 @@
-import { Card } from "@/components/ui/card";
-import { Wrench, Shield, FileSearch, Coins, ArrowRight, GitPullRequest, AlertTriangle, Database, Zap } from "lucide-react";
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-
 export default function PricingSection() {
-  const { elementRef, isVisible } = useScrollAnimation({ threshold: 0.15 });
-
   const highlights = [
     {
-      icon: Wrench,
       title: "Auto-Fix Pipeline",
-      description: "The most complex feature — and the one I'm proudest of",
+      description: "The most complex feature, and the one worth examining closest",
       details: [
         "Generates unified diff patches from AI suggestions",
         "4-step file content fallback chain",
         "Creates fix branches and opens linked PRs",
         "Handles edge cases: binary files, renames, deletions",
       ],
-      accent: "from-amber-500/20 to-amber-500/5",
-      iconColor: "text-amber-400",
-      iconBg: "bg-amber-500/10",
+      tag: "ENGINEERING",
     },
     {
-      icon: Shield,
       title: "Webhook Reliability",
-      description: "GitHub webhooks are fire-and-forget — if you crash, you lose the event",
+      description: "GitHub webhooks are fire-and-forget. If you crash, you lose the event.",
       details: [
         "Always returns 200 to prevent retry storms",
         "Logs failures to database with full context",
-        "Posts error comments so devs aren't left wondering",
-        "Graceful degradation: partial results > no results",
+        "Posts error comments so devs are not left wondering",
+        "Graceful degradation: partial results over no results",
       ],
-      accent: "from-emerald-500/20 to-emerald-500/5",
-      iconColor: "text-emerald-400",
-      iconBg: "bg-emerald-500/10",
+      tag: "RELIABILITY",
     },
     {
-      icon: Coins,
       title: "Cost Engineering",
       description: "Every decision in the pipeline has cost implications",
       details: [
@@ -44,62 +31,59 @@ export default function PricingSection() {
         "3-tier model fallback: cheapest first",
         "Intelligent truncation for oversized PRs",
       ],
-      accent: "from-cyan-500/20 to-cyan-500/5",
-      iconColor: "text-cyan-400",
-      iconBg: "bg-cyan-500/10",
+      tag: "COST",
     },
   ];
 
   return (
-    <section ref={elementRef as any} id="highlights" className="relative py-32 overflow-hidden bg-black">
-      <div className="absolute inset-0 bg-black"></div>
-      <div className="absolute top-1/2 right-1/3 w-80 h-80 bg-primary/20 rounded-full blur-3xl"></div>
-
+    <section id="highlights" className="relative py-24 overflow-hidden bg-black border-t border-white/5">
       <div className="relative z-10 container mx-auto px-6">
-        <div className={`text-center mb-20 ${isVisible ? 'animate-fade-in-up' : 'opacity-0'}`}>
-          <div className="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/20 rounded-full px-4 py-1.5 mb-6">
-            <Zap className="w-3.5 h-3.5 text-amber-400" />
-            <span className="text-xs font-medium text-amber-300 uppercase tracking-wider">Project Highlights</span>
-          </div>
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-            Things I'm Proud Of
+        <div className="mb-12">
+          <p className="text-xs font-mono uppercase tracking-widest text-primary mb-4">Project Highlights</p>
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+            The Hard Problems
           </h2>
-          <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-            The engineering challenges that made this project interesting to build
+          <p className="text-base text-gray-500 max-w-xl">
+            Engineering challenges that made this project worth building.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <div className="max-w-4xl space-y-0">
           {highlights.map((highlight, index) => (
-            <Card
+            <div
               key={index}
-              className={`stagger-item ${isVisible ? 'animate-in' : ''} relative bg-white/5 rounded-2xl p-8 border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all group`}
-              style={{ animationDelay: `${index * 0.15}s` }}
+              className="border border-white/10 border-b-0 last:border-b p-6 hover:bg-white/[0.02] transition-colors duration-150"
               data-testid={`card-highlight-${index}`}
             >
-              {/* Icon */}
-              <div className={`w-14 h-14 rounded-xl ${highlight.iconBg} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
-                <highlight.icon className={`w-7 h-7 ${highlight.iconColor}`} />
+              <div className="flex items-start gap-6">
+                <div className="flex-shrink-0 w-24 pt-1">
+                  <span className="text-xs font-mono text-gray-700 block">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-primary mt-1 block">
+                    {highlight.tag}
+                  </span>
+                </div>
+
+                <div className="flex-1 min-w-0">
+                  <h3 className="text-xl font-bold text-white mb-1">{highlight.title}</h3>
+                  <p className="text-sm text-gray-500 mb-4">{highlight.description}</p>
+
+                  <ul className="space-y-2">
+                    {highlight.details.map((detail, detailIndex) => (
+                      <li
+                        key={detailIndex}
+                        className="flex items-start gap-3 text-sm text-gray-500"
+                        data-testid={`highlight-detail-${index}-${detailIndex}`}
+                      >
+                        <span className="text-primary font-mono text-xs mt-0.5">&#8250;</span>
+                        <span>{detail}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-
-              {/* Content */}
-              <h3 className="text-2xl font-bold text-white mb-2">{highlight.title}</h3>
-              <p className={`${highlight.iconColor} text-sm font-medium mb-6`}>{highlight.description}</p>
-
-              {/* Details list */}
-              <ul className="space-y-3">
-                {highlight.details.map((detail, detailIndex) => (
-                  <li
-                    key={detailIndex}
-                    className="flex items-start gap-3"
-                    data-testid={`highlight-detail-${index}-${detailIndex}`}
-                  >
-                    <ArrowRight className={`w-4 h-4 ${highlight.iconColor} flex-shrink-0 mt-0.5`} />
-                    <span className="text-gray-400 text-sm">{detail}</span>
-                  </li>
-                ))}
-              </ul>
-            </Card>
+            </div>
           ))}
         </div>
       </div>

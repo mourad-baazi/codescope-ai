@@ -1,158 +1,66 @@
-import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { SiReact, SiTypescript, SiExpress, SiSupabase, SiVite, SiTailwindcss, SiGithub } from 'react-icons/si';
-import { Brain, Shield, Key, Gauge, Database, Layers, Code2, Lock } from 'lucide-react';
-
-interface TechCardProps {
-  icon: React.ReactNode;
-  name: string;
-  reason: string;
-  category: string;
-  delay: number;
-  isVisible: boolean;
-}
-
-function TechCard({ icon, name, reason, category, delay, isVisible }: TechCardProps) {
-  return (
-    <div
-      className={`stagger-item ${isVisible ? 'animate-in' : ''} group relative bg-white/[0.03] border border-white/10 rounded-2xl p-5 hover:bg-white/[0.06] hover:border-white/20 transition-all duration-500 hover:-translate-y-1`}
-      style={{ animationDelay: `${delay}s` }}
-    >
-      <div className="flex items-start gap-4">
-        <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform duration-300">
-          {icon}
-        </div>
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 mb-1">
-            <h4 className="text-sm font-semibold text-white">{name}</h4>
-            <span className="text-[10px] font-medium text-gray-500 uppercase tracking-wider bg-white/5 px-2 py-0.5 rounded-full">{category}</span>
-          </div>
-          <p className="text-xs text-gray-500 leading-relaxed">{reason}</p>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export default function TechStackSection() {
-  const { elementRef, isVisible } = useScrollAnimation({ threshold: 0.1 });
-
   const technologies = [
-    {
-      icon: <SiReact className="w-5 h-5" />,
-      name: 'React 18 + TypeScript',
-      reason: 'Type-safe component architecture with concurrent rendering for smooth UI',
-      category: 'Frontend',
-    },
-    {
-      icon: <SiVite className="w-5 h-5" />,
-      name: 'Vite',
-      reason: 'Instant HMR and blazing fast builds — 10x faster than Webpack',
-      category: 'Build',
-    },
-    {
-      icon: <SiTailwindcss className="w-5 h-5" />,
-      name: 'Tailwind + Radix UI',
-      reason: 'Utility-first styling with accessible component primitives',
-      category: 'Styling',
-    },
-    {
-      icon: <Layers className="w-5 h-5" />,
-      name: 'TanStack Query',
-      reason: 'Server state management with caching, auto-refetching, and optimistic updates',
-      category: 'State',
-    },
-    {
-      icon: <SiExpress className="w-5 h-5" />,
-      name: 'Express.js',
-      reason: 'Minimal, flexible Node.js server with massive middleware ecosystem',
-      category: 'Backend',
-    },
-    {
-      icon: <SiSupabase className="w-5 h-5" />,
-      name: 'Supabase (Postgres)',
-      reason: 'Built-in auth, RLS policies, realtime — no separate auth service needed',
-      category: 'Database',
-    },
-    {
-      icon: <Brain className="w-5 h-5" />,
-      name: 'Claude AI (Anthropic)',
-      reason: 'Best code comprehension in testing — structured output, deep reasoning',
-      category: 'AI',
-    },
-    {
-      icon: <SiGithub className="w-5 h-5" />,
-      name: 'GitHub Apps + Octokit',
-      reason: 'Webhooks, installation tokens, granular repo access control',
-      category: 'Integration',
-    },
-    {
-      icon: <Key className="w-5 h-5" />,
-      name: 'Supabase Auth + JWT',
-      reason: 'GitHub OAuth flow with session management and token refresh',
-      category: 'Auth',
-    },
-    {
-      icon: <Shield className="w-5 h-5" />,
-      name: 'Helmet + Rate Limiting',
-      reason: 'Standard hardening: CSP headers, HMAC webhook verification, rate limits',
-      category: 'Security',
-    },
-    {
-      icon: <Code2 className="w-5 h-5" />,
-      name: 'Wouter',
-      reason: 'Tiny client-side router (2KB) — does exactly what\'s needed, nothing more',
-      category: 'Routing',
-    },
-    {
-      icon: <Database className="w-5 h-5" />,
-      name: 'Drizzle ORM',
-      reason: 'Type-safe SQL with zero-overhead, Zod schema validation baked in',
-      category: 'ORM',
-    },
+    { name: 'React 18 + TypeScript', reason: 'Type-safe component architecture with concurrent rendering', category: 'Frontend', icon: <SiReact className="w-4 h-4" /> },
+    { name: 'Vite', reason: 'Instant HMR, 10x faster builds than Webpack', category: 'Build', icon: <SiVite className="w-4 h-4" /> },
+    { name: 'Tailwind + Radix UI', reason: 'Utility-first styling with accessible primitives', category: 'Styling', icon: <SiTailwindcss className="w-4 h-4" /> },
+    { name: 'TanStack Query', reason: 'Server state with caching, auto-refetch, optimistic updates', category: 'State', icon: null },
+    { name: 'Express.js', reason: 'Minimal Node.js server with massive middleware ecosystem', category: 'Backend', icon: <SiExpress className="w-4 h-4" /> },
+    { name: 'Supabase (Postgres)', reason: 'Built-in auth, RLS policies, realtime subscriptions', category: 'Database', icon: <SiSupabase className="w-4 h-4" /> },
+    { name: 'Claude AI (Anthropic)', reason: 'Best code comprehension in testing, structured output', category: 'AI', icon: null },
+    { name: 'GitHub Apps + Octokit', reason: 'Webhooks, installation tokens, granular repo access', category: 'Integration', icon: <SiGithub className="w-4 h-4" /> },
+    { name: 'Supabase Auth + JWT', reason: 'GitHub OAuth with session management and refresh', category: 'Auth', icon: null },
+    { name: 'Helmet + Rate Limiting', reason: 'CSP headers, HMAC webhook verification, rate limits', category: 'Security', icon: null },
+    { name: 'Wouter', reason: 'Tiny client-side router (2KB), does exactly what is needed', category: 'Routing', icon: null },
+    { name: 'Drizzle ORM', reason: 'Type-safe SQL with zero overhead, Zod validation', category: 'ORM', icon: null },
   ];
 
   return (
-    <section ref={elementRef as any} id="tech-stack" className="relative py-32 overflow-hidden bg-black">
-      <div className="absolute inset-0 grid-background opacity-20" />
-      <div className="absolute top-1/2 right-1/4 w-[400px] h-[400px] bg-blue-500/8 rounded-full blur-[120px]" />
-
+    <section id="tech-stack" className="relative py-24 overflow-hidden bg-black border-t border-white/5">
       <div className="relative z-10 container mx-auto px-6">
-        {/* Section Header */}
-        <div className={`text-center mb-16 ${isVisible ? 'animate-fade-in-up' : 'opacity-0'}`}>
-          <div className="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/20 rounded-full px-4 py-1.5 mb-6">
-            <Gauge className="w-3.5 h-3.5 text-blue-400" />
-            <span className="text-xs font-medium text-blue-300 uppercase tracking-wider">Tech Stack</span>
-          </div>
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+        <div className="mb-12">
+          <p className="text-xs font-mono uppercase tracking-widest text-primary mb-4">Tech Stack</p>
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
             Built With
           </h2>
-          <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-            Every technology was chosen for a reason — not just because it's popular
+          <p className="text-base text-gray-500 max-w-xl">
+            Every technology chosen for a reason, not because it is popular.
           </p>
         </div>
 
-        {/* Tech Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 max-w-6xl mx-auto">
-          {technologies.map((tech, index) => (
-            <TechCard
-              key={index}
-              icon={tech.icon}
-              name={tech.name}
-              reason={tech.reason}
-              category={tech.category}
-              delay={index * 0.05}
-              isVisible={isVisible}
-            />
-          ))}
-        </div>
+        {/* Dense table layout */}
+        <div className="max-w-4xl">
+          <div className="border border-white/10">
+            {/* Table header */}
+            <div className="grid grid-cols-12 gap-0 px-4 py-2 bg-white/[0.02] border-b border-white/10 text-xs font-mono uppercase tracking-wider text-gray-600">
+              <div className="col-span-1"></div>
+              <div className="col-span-3">Technology</div>
+              <div className="col-span-2">Category</div>
+              <div className="col-span-6">Rationale</div>
+            </div>
+            
+            {/* Table rows */}
+            {technologies.map((tech, index) => (
+              <div
+                key={index}
+                className="grid grid-cols-12 gap-0 px-4 py-3 border-b border-white/5 hover:bg-white/[0.02] transition-colors duration-150 items-center"
+              >
+                <div className="col-span-1 text-gray-600">
+                  {tech.icon || <span className="text-xs font-mono text-gray-700">{String(index + 1).padStart(2, '0')}</span>}
+                </div>
+                <div className="col-span-3 text-sm font-semibold text-white">{tech.name}</div>
+                <div className="col-span-2">
+                  <span className="text-xs font-mono text-gray-600 uppercase tracking-wider">{tech.category}</span>
+                </div>
+                <div className="col-span-6 text-sm text-gray-500">{tech.reason}</div>
+              </div>
+            ))}
+          </div>
 
-        {/* Bottom note */}
-        <div className={`text-center mt-12 ${isVisible ? 'animate-fade-in-up' : 'opacity-0'}`} style={{ animationDelay: '0.6s' }}>
-          <div className="inline-flex items-center gap-3 bg-white/[0.03] border border-white/10 rounded-full px-6 py-3">
-            <Lock className="w-4 h-4 text-gray-500" />
-            <span className="text-sm text-gray-400">
-              Row Level Security on every table — users can only see their own data, even if the API has a bug
-            </span>
+          {/* Bottom note */}
+          <div className="mt-6 text-xs text-gray-600 font-mono border-l-2 border-primary/40 pl-3">
+            Row Level Security on every table. Users can only see their own data, even if the API has a bug.
           </div>
         </div>
       </div>

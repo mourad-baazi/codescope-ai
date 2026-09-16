@@ -45,18 +45,6 @@ export default function DatabaseStatus() {
     disconnected: 'bg-red-400',
   }[state];
 
-  const glowColor = {
-    checking: 'shadow-amber-400/50',
-    connected: 'shadow-emerald-400/50',
-    disconnected: 'shadow-red-400/50',
-  }[state];
-
-  const ringColor = {
-    checking: 'bg-amber-400/30',
-    connected: 'bg-emerald-400/30',
-    disconnected: 'bg-red-400/30',
-  }[state];
-
   const label = {
     checking: 'Checking...',
     connected: 'DB Online',
@@ -74,21 +62,13 @@ export default function DatabaseStatus() {
       onMouseLeave={() => setShowTooltip(false)}
       data-testid="database-status"
     >
-      {/* Animated dot */}
+      {/* Status dot */}
       <div className="relative flex items-center justify-center w-5 h-5">
-        {/* Ping ring animation */}
-        {state === 'checking' && (
-          <span className={`absolute inline-flex h-full w-full rounded-full ${ringColor} animate-ping opacity-75`} />
-        )}
-        {state === 'connected' && (
-          <span className={`absolute inline-flex h-3 w-3 rounded-full ${ringColor} animate-ping opacity-50`} />
-        )}
-        {/* Core dot */}
-        <span className={`relative inline-flex rounded-full h-2.5 w-2.5 ${dotColor} shadow-lg ${glowColor}`} />
+        <span className={`relative inline-flex rounded-full h-2 w-2 ${dotColor}`} />
       </div>
 
       {/* Label text */}
-      <span className={`text-xs font-medium hidden sm:inline ${
+      <span className={`text-xs font-mono hidden sm:inline ${
         state === 'connected' ? 'text-emerald-400/80' :
         state === 'disconnected' ? 'text-red-400/80' :
         'text-amber-400/80'
@@ -96,15 +76,13 @@ export default function DatabaseStatus() {
         {label}
       </span>
 
-      {/* Tooltip */}
+      {/* Tooltip — opaque, no glassmorphism */}
       {showTooltip && (
-        <div className="absolute top-full mt-2 right-0 z-[100] min-w-[220px] bg-gray-900/95 backdrop-blur-xl border border-white/10 rounded-xl p-4 shadow-2xl shadow-black/50">
-          <div className="absolute -top-1.5 right-4 w-3 h-3 bg-gray-900/95 border-l border-t border-white/10 rotate-45" />
-          
+        <div className="absolute top-full mt-2 right-0 z-[100] min-w-[220px] bg-gray-950 border border-white/10 p-4 shadow-2xl shadow-black/80">
           <div className="space-y-3">
             <div className="flex items-center gap-2">
               <span className={`inline-flex rounded-full h-2 w-2 ${dotColor}`} />
-              <span className="text-sm font-semibold text-white">
+              <span className="text-sm font-semibold text-white font-mono">
                 Database {state === 'connected' ? 'Connected' : state === 'disconnected' ? 'Disconnected' : 'Checking...'}
               </span>
             </div>
@@ -112,17 +90,17 @@ export default function DatabaseStatus() {
             {health && (
               <>
                 <div className="h-px bg-white/10" />
-                <div className="grid grid-cols-2 gap-2 text-xs">
-                  <span className="text-gray-500">Latency</span>
-                  <span className="text-gray-300 text-right font-mono">{health.latency_ms}ms</span>
-                  <span className="text-gray-500">Status</span>
+                <div className="grid grid-cols-2 gap-2 text-xs font-mono">
+                  <span className="text-gray-600">Latency</span>
+                  <span className="text-gray-300 text-right">{health.latency_ms}ms</span>
+                  <span className="text-gray-600">Status</span>
                   <span className="text-gray-300 text-right">{health.status}</span>
                 </div>
               </>
             )}
 
             {health?.error && (
-              <div className="text-xs text-red-400/80 bg-red-400/10 rounded-lg p-2 border border-red-400/20">
+              <div className="text-xs text-red-400/80 bg-red-400/5 p-2 border border-red-400/20 font-mono">
                 {health.error}
               </div>
             )}
@@ -130,7 +108,7 @@ export default function DatabaseStatus() {
             {lastChecked && (
               <>
                 <div className="h-px bg-white/10" />
-                <div className="text-xs text-gray-500">
+                <div className="text-xs text-gray-600 font-mono">
                   Last checked: {formatTime(lastChecked)}
                 </div>
               </>

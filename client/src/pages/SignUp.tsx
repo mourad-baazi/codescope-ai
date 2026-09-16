@@ -13,7 +13,6 @@ export default function SignUp() {
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
 
-  // Redirect to dashboard if already logged in
   useEffect(() => {
     if (session && !authLoading) {
       setLocation('/dashboard');
@@ -27,13 +26,12 @@ export default function SignUp() {
     confirmPassword: "",
   });
 
-  // Show loading while checking session
   if (authLoading) {
     return (
       <div className="relative min-h-screen bg-black text-white flex items-center justify-center overflow-hidden">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
-          <p className="text-gray-400">Loading...</p>
+          <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
+          <p className="text-gray-500 font-mono text-sm">Loading...</p>
         </div>
       </div>
     );
@@ -73,21 +71,17 @@ export default function SignUp() {
       }
 
       if (data?.session) {
-        console.log('Signup successful, session:', data.session);
         toast({
           title: "Success!",
-          description: "Account created successfully. Welcome!",
+          description: "Account created successfully.",
         });
-        
-        // Small delay to ensure auth state is updated
         setTimeout(() => {
           setLocation('/dashboard');
         }, 100);
       } else {
-        // If no session, might need email confirmation
         toast({
-          title: "Account Created!",
-          description: "Please check your email to confirm your account.",
+          title: "Account Created",
+          description: "Check your email to confirm your account.",
         });
         setTimeout(() => {
           setLocation('/login');
@@ -114,59 +108,59 @@ export default function SignUp() {
 
   return (
     <div className="relative min-h-screen bg-black text-white flex items-center justify-center overflow-hidden">
-      <div className="grain"></div>
-      <div className="absolute inset-0 grid-background opacity-30"></div>
-      
-      <div className="absolute top-20 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl animate-pulse-glow"></div>
-      <div className="absolute bottom-20 right-1/4 w-80 h-80 bg-primary/10 rounded-full blur-3xl animate-pulse-glow" style={{ animationDelay: '2s' }}></div>
-
       <div className="relative z-10 w-full max-w-md px-6 py-12">
-        <div className="bg-black/40 backdrop-blur-xl border border-white/10 rounded-2xl p-8 shadow-2xl">
+        <Link href="/">
+          <span className="inline-flex items-center gap-1.5 text-xs font-mono text-gray-500 hover:text-white transition-colors mb-6 cursor-pointer">
+            ← Back to Home
+          </span>
+        </Link>
+        <div className="bg-gray-950 border border-white/10 p-8">
           <Link href="/">
-            <div className="flex items-center justify-center mb-8 cursor-pointer hover:opacity-80 transition-opacity">
-              <span className="text-white font-bold text-3xl bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent tracking-tight">ViCode</span>
+            <div className="flex items-center justify-center mb-8 cursor-pointer group">
+              <span className="text-white font-bold text-2xl font-mono tracking-tight group-hover:text-primary transition-colors">CodeScopeAI</span>
             </div>
           </Link>
 
-          <h1 className="text-3xl font-bold text-center mb-2">Create Account</h1>
-          <p className="text-gray-400 text-center mb-8">Start your free trial today</p>
+          <h1 className="text-2xl font-bold text-center mb-2">Create Account</h1>
+          <p className="text-gray-500 text-sm text-center mb-8 font-mono">Get started with CodeScopeAI</p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <Label htmlFor="firstName" className="text-gray-300 text-sm">
-                First Name
-              </Label>
-              <Input
-                id="firstName"
-                name="firstName"
-                type="text"
-                required
-                value={formData.firstName}
-                onChange={handleChange}
-                className="mt-1 bg-white/5 border-white/10 text-white placeholder:text-gray-500 focus:border-primary focus:ring-primary"
-                placeholder="John"
-              />
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <Label htmlFor="firstName" className="text-gray-400 text-xs font-mono uppercase tracking-wider">
+                  First Name
+                </Label>
+                <Input
+                  id="firstName"
+                  name="firstName"
+                  type="text"
+                  required
+                  value={formData.firstName}
+                  onChange={handleChange}
+                  className="mt-1 bg-white/5 border-white/10 text-white placeholder:text-gray-600 focus:border-primary focus:ring-primary rounded-none"
+                  placeholder="John"
+                />
+              </div>
+              <div>
+                <Label htmlFor="lastName" className="text-gray-400 text-xs font-mono uppercase tracking-wider">
+                  Last Name
+                </Label>
+                <Input
+                  id="lastName"
+                  name="lastName"
+                  type="text"
+                  required
+                  value={formData.lastName}
+                  onChange={handleChange}
+                  className="mt-1 bg-white/5 border-white/10 text-white placeholder:text-gray-600 focus:border-primary focus:ring-primary rounded-none"
+                  placeholder="Doe"
+                />
+              </div>
             </div>
 
             <div>
-              <Label htmlFor="lastName" className="text-gray-300 text-sm">
-                Last Name
-              </Label>
-              <Input
-                id="lastName"
-                name="lastName"
-                type="text"
-                required
-                value={formData.lastName}
-                onChange={handleChange}
-                className="mt-1 bg-white/5 border-white/10 text-white placeholder:text-gray-500 focus:border-primary focus:ring-primary"
-                placeholder="Doe"
-              />
-            </div>
-
-            <div>
-              <Label htmlFor="email" className="text-gray-300 text-sm">
-                Email Address
+              <Label htmlFor="email" className="text-gray-400 text-xs font-mono uppercase tracking-wider">
+                Email
               </Label>
               <Input
                 id="email"
@@ -175,13 +169,13 @@ export default function SignUp() {
                 required
                 value={formData.email}
                 onChange={handleChange}
-                className="mt-1 bg-white/5 border-white/10 text-white placeholder:text-gray-500 focus:border-primary focus:ring-primary"
-                placeholder="john.doe@example.com"
+                className="mt-1 bg-white/5 border-white/10 text-white placeholder:text-gray-600 focus:border-primary focus:ring-primary rounded-none"
+                placeholder="you@example.com"
               />
             </div>
 
             <div>
-              <Label htmlFor="password" className="text-gray-300 text-sm">
+              <Label htmlFor="password" className="text-gray-400 text-xs font-mono uppercase tracking-wider">
                 Password
               </Label>
               <Input
@@ -191,13 +185,13 @@ export default function SignUp() {
                 required
                 value={formData.password}
                 onChange={handleChange}
-                className="mt-1 bg-white/5 border-white/10 text-white placeholder:text-gray-500 focus:border-primary focus:ring-primary"
+                className="mt-1 bg-white/5 border-white/10 text-white placeholder:text-gray-600 focus:border-primary focus:ring-primary rounded-none"
                 placeholder="••••••••"
               />
             </div>
 
             <div>
-              <Label htmlFor="confirmPassword" className="text-gray-300 text-sm">
+              <Label htmlFor="confirmPassword" className="text-gray-400 text-xs font-mono uppercase tracking-wider">
                 Confirm Password
               </Label>
               <Input
@@ -207,7 +201,7 @@ export default function SignUp() {
                 required
                 value={formData.confirmPassword}
                 onChange={handleChange}
-                className="mt-1 bg-white/5 border-white/10 text-white placeholder:text-gray-500 focus:border-primary focus:ring-primary"
+                className="mt-1 bg-white/5 border-white/10 text-white placeholder:text-gray-600 focus:border-primary focus:ring-primary rounded-none"
                 placeholder="••••••••"
               />
             </div>
@@ -215,7 +209,7 @@ export default function SignUp() {
             <Button
               type="submit"
               disabled={loading}
-              className="w-full bg-primary hover:bg-primary/90 text-white py-5 shadow-lg shadow-primary/30 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full bg-primary hover:bg-primary/80 text-black py-5 rounded-none font-mono text-sm uppercase tracking-wider font-semibold border-b-2 border-primary/60 hover:border-primary disabled:opacity-50 disabled:cursor-not-allowed transition-all"
             >
               {loading ? "Creating account..." : "Create Account"}
             </Button>
@@ -227,7 +221,7 @@ export default function SignUp() {
                 <div className="w-full border-t border-white/10"></div>
               </div>
               <div className="relative flex justify-center text-sm">
-                <span className="px-2 bg-black/40 text-gray-400">Or continue with</span>
+                <span className="px-2 bg-gray-950 text-gray-600 font-mono text-xs">Or continue with</span>
               </div>
             </div>
 
@@ -235,7 +229,7 @@ export default function SignUp() {
               <Button
                 type="button"
                 variant="outline"
-                className="border-white/10 bg-white/5 hover:bg-white/10 text-white"
+                className="border-white/10 bg-white/5 hover:bg-white/10 text-white rounded-none"
                 disabled
               >
                 <SiGoogle className="mr-2 h-4 w-4" />
@@ -244,7 +238,7 @@ export default function SignUp() {
               <Button
                 type="button"
                 variant="outline"
-                className="border-white/10 bg-white/5 hover:bg-white/10 text-white"
+                className="border-white/10 bg-white/5 hover:bg-white/10 text-white rounded-none"
                 disabled
               >
                 <SiGithub className="mr-2 h-4 w-4" />
@@ -253,7 +247,7 @@ export default function SignUp() {
             </div>
           </div>
 
-          <p className="mt-6 text-center text-sm text-gray-400">
+          <p className="mt-6 text-center text-sm text-gray-500">
             Already have an account?{" "}
             <Link href="/login" className="text-primary hover:text-primary/80 font-medium">
               Sign in

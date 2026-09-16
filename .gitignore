@@ -33,3 +33,5 @@ npm-debug.log*
 # Local test artifacts
 server/local_test/
 server/local_test_output.patch
+.vercel
+.env*

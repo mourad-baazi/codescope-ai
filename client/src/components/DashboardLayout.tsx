@@ -8,7 +8,8 @@ import {
   CreditCard, 
   LogOut,
   Menu,
-  X
+  X,
+  Home
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
@@ -23,6 +24,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const navigation = [
+    { name: "Home Page", href: "/", icon: Home },
     { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
     { name: "Repositories", href: "/dashboard/repos", icon: GitBranch },
     { name: "Reviews", href: "/dashboard/reviews", icon: FileCheck },
@@ -55,8 +57,8 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
           {/* Logo */}
           <div className="flex items-center justify-between p-6 border-b border-white/10">
             <Link href="/">
-              <div className="flex items-center cursor-pointer hover:opacity-80 transition-opacity">
-                <span className="text-white font-bold text-2xl bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent tracking-tight">ViCode</span>
+              <div className="flex items-center cursor-pointer group">
+                <span className="text-white font-bold text-xl font-mono tracking-tight group-hover:text-primary transition-colors">CodeScopeAI</span>
               </div>
             </Link>
             <button
@@ -74,14 +76,14 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
               return (
                 <Link key={item.name} href={item.href}>
                   <div
-                    className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 cursor-pointer ${
+                    className={`flex items-center gap-3 px-4 py-3 rounded-none transition-all duration-200 cursor-pointer ${
                       isActive
-                        ? "bg-primary/20 text-primary border border-primary/30"
-                        : "text-gray-400 hover:bg-white/5 hover:text-white"
+                        ? "bg-primary/10 text-primary border-l-2 border-primary font-mono text-sm"
+                        : "text-gray-400 hover:bg-white/5 hover:text-white font-mono text-sm"
                     }`}
                   >
-                    <item.icon className="w-5 h-5" />
-                    <span className="font-medium">{item.name}</span>
+                    <item.icon className="w-4 h-4" />
+                    <span>{item.name}</span>
                   </div>
                 </Link>
               );

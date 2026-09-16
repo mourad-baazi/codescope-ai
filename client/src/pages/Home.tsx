@@ -13,7 +13,6 @@ import Footer from "@/components/Footer";
 export default function Home() {
   return (
     <div className="relative min-h-screen bg-black text-white">
-      <div className="grain"></div>
       <Header />
       <main>
         <HeroSection />
