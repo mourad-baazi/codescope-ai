@@ -56,7 +56,7 @@ export default function ArchitectureSection() {
                   <p className="text-xs text-gray-600 mt-1">{step.detail}</p>
                 </div>
                 {index < pipelineSteps.length - 1 && (
-                  <span className="text-gray-800 text-xs font-mono pt-0.5">&#8595;</span>
+                  <span className="text-gray-800 text-xs font-mono pt-0.5">↓</span>
                 )}
               </div>
             ))}

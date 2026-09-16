@@ -128,7 +128,7 @@ export default function ConnectGitHub() {
                     <div className="w-14 h-14 bg-white/5 border border-white/10 flex items-center justify-center">
                       <Github className="h-7 w-7 text-white" />
                     </div>
-                    <span className="text-gray-600 font-mono">&#8594;</span>
+                    <span className="text-gray-600 font-mono">→</span>
                     <div className="w-14 h-14 bg-primary/10 border border-primary/30 flex items-center justify-center">
                       <span className="text-primary font-mono font-bold text-sm">AI</span>
                     </div>

@@ -32,7 +32,7 @@ export default function HeroSection() {
                     data-testid="button-view-dashboard"
                   >
                     View Live Dashboard
-                    <span className="text-lg">&#8594;</span>
+                    <span className="text-lg">→</span>
                   </button>
                 </Link>
                 <a href="#architecture">

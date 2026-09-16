@@ -192,9 +192,14 @@ export default function SelectRepos() {
 
         {/* Search and Controls */}
         <div className="border border-white/10 p-4 mb-0 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <span className="text-sm text-white font-semibold">{repositories.length} repositories</span>
-            <span className="text-sm text-gray-600 ml-2 font-mono">{selectedRepos.size} selected</span>
+          <div className="flex items-center gap-2">
+            <span className="text-sm text-white font-semibold font-mono">
+              {repositories.length} {repositories.length === 1 ? 'repository' : 'repositories'}
+            </span>
+            <span className="text-gray-600 font-mono text-xs">|</span>
+            <span className="text-xs text-primary font-mono font-semibold">
+              {selectedRepos.size} selected
+            </span>
           </div>
           <div className="flex items-center gap-3">
             <div className="relative">
@@ -277,7 +282,7 @@ export default function SelectRepos() {
                   onClick={(e) => e.stopPropagation()}
                   className="text-primary hover:text-primary/80 text-xs font-mono"
                 >
-                  View &#8594;
+                  View &rarr;
                 </a>
               </div>
             ))
@@ -291,7 +296,7 @@ export default function SelectRepos() {
             onClick={() => setLocation('/onboarding/connect-github')}
             className="text-gray-500 hover:text-white rounded-none font-mono text-xs"
           >
-            &#8592; Back
+            &larr; Back
           </Button>
           
           <div className="flex items-center gap-4">
@@ -310,7 +315,7 @@ export default function SelectRepos() {
                   Saving...
                 </>
               ) : (
-                'Continue &#8594;'
+                'Continue →'
               )}
             </Button>
           </div>

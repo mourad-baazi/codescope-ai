@@ -168,7 +168,7 @@ export default function SetupComplete() {
                 Finalizing...
               </>
             ) : (
-              'Access Dashboard &#8594;'
+              'Access Dashboard →'
             )}
           </Button>
         </div>
