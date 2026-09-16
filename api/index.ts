@@ -1,9 +1,15 @@
 import express, { type Request, Response, NextFunction } from 'express';
+// @ts-ignore
 import healthRouter from '../server/routes/health.js';
+// @ts-ignore
 import webhookRouter from '../server/routes/webhook.js';
+// @ts-ignore
 import statsRouter from '../server/routes/stats.js';
+// @ts-ignore
 import reviewsRouter from '../server/routes/reviews.js';
+// @ts-ignore
 import githubRouter from '../server/routes/github.js';
+// @ts-ignore
 import plansRouter from '../server/routes/plans.js';
 
 const app = express();
