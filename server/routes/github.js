@@ -1,5 +1,6 @@
 import express from 'express';
 import { createClient } from '@supabase/supabase-js';
+import jwt from 'jsonwebtoken';
 import { postPullRequestComment, formatReviewComment, getPullRequestFiles, createRepositoryWebhook } from '../services/github.js';
 const router = express.Router();
 
@@ -17,9 +18,6 @@ const GITHUB_PRIVATE_KEY = process.env.GITHUB_PRIVATE_KEY;
 const GITHUB_WEBHOOK_SECRET = process.env.GITHUB_WEBHOOK_SECRET;
 // App slug for GitHub App URLs (must match the slug in https://github.com/settings/apps)
 const GITHUB_APP_SLUG = process.env.GITHUB_APP_SLUG || 'codescopeai-dev';
-
-// Import jsonwebtoken at the top
-import jwt from 'jsonwebtoken';
 
 // Cache for app slug to avoid repeated API calls
 let appSlugCache = null;
