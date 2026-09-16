@@ -255,9 +255,12 @@ router.get('/auth-url', async (req, res) => {
     const authUrl = `https://github.com/apps/${slug}/installations/new?state=${state}`;
     
     res.json({ auth_url: authUrl });
-  } catch (error) {
+  } catch (error: any) {
     console.error('Error generating GitHub auth URL:', error);
-    res.status(500).json({ error: 'Failed to generate auth URL' });
+    res.status(500).json({ 
+      error: 'Failed to generate auth URL',
+      details: error?.message || String(error)
+    });
   }
 });
 

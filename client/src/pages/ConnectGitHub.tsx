@@ -42,16 +42,16 @@ export default function ConnectGitHub() {
 
     try {
       const response = await fetch(`/api/github/auth-url?user_id=${user.id}`);
+      const data = await response.json();
       
       if (!response.ok) {
-        throw new Error('Failed to get GitHub authorization URL');
+        throw new Error(data.details || data.error || 'Failed to get GitHub authorization URL');
       }
 
-      const data = await response.json();
       window.location.href = data.auth_url;
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error connecting to GitHub:', error);
-      setError('Failed to connect to GitHub. Please try again.');
+      setError(error.message || 'Failed to connect to GitHub. Please try again.');
       setIsConnecting(false);
     }
   };
