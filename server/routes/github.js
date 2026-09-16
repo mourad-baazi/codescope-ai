@@ -351,27 +351,34 @@ router.get('/callback', async (req, res) => {
           suspended_at: installation.suspended_at,
           suspended_by: installation.suspended_by
         });
-      if (insertError) throw insertError;
+    if (insertError) {
+      console.error('[GitHub Callback] Installation insert error:', insertError);
+      throw new Error(`Database error saving installation: ${insertError.message}`);
+    }
     }
 
-    // Update onboarding status
+    // Upsert onboarding status so it works whether row pre-exists or not
     const { error: onboardingError } = await supabase
       .from('user_onboarding')
-      .update({
+      .upsert({
+        user_id: user_id,
         step: 'select_repos',
         github_connected: true,
         updated_at: new Date().toISOString()
-      })
-      .eq('user_id', user_id);
-    if (onboardingError) throw onboardingError;
+      }, { onConflict: 'user_id' });
+
+    if (onboardingError) {
+      console.error('[GitHub Callback] Onboarding update error:', onboardingError);
+      throw new Error(`Database error updating onboarding: ${onboardingError.message}`);
+    }
 
     // Redirect to next step in onboarding
     return res.redirect('/onboarding/select-repos');
-  } catch (error) {
+  } catch (error: any) {
     console.error('Error handling GitHub GET callback:', error);
     return res.status(500).json({ 
       error: 'Failed to process GitHub installation',
-      details: error.message || String(error)
+      details: error?.message || String(error)
     });
   }
 });
