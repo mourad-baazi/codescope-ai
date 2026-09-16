@@ -92,25 +92,25 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
 
           {/* User info & logout */}
           <div className="p-4 border-t border-white/10">
-            <div className="flex items-center gap-3 px-4 py-3 mb-2 rounded-lg bg-white/5">
-              <div className="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center">
-                <span className="text-primary font-bold text-sm">
-                  {user?.email?.charAt(0).toUpperCase()}
+            <div className="flex items-center gap-3 p-3 mb-3 bg-white/[0.02] border border-white/10 rounded-none">
+              <div className="w-8 h-8 bg-primary/20 border border-primary/40 flex items-center justify-center font-mono">
+                <span className="text-primary font-bold text-xs">
+                  {user?.email?.charAt(0).toUpperCase() || 'U'}
                 </span>
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-white truncate">
+                <p className="text-xs font-mono font-medium text-white truncate">
                   {user?.email}
                 </p>
-                <p className="text-xs text-gray-400">Free Plan</p>
+                <p className="text-[10px] font-mono text-gray-500 uppercase">Free Plan</p>
               </div>
             </div>
             <Button
               onClick={handleSignOut}
               variant="outline"
-              className="w-full border-white/10 bg-white/5 hover:bg-white/10 text-white"
+              className="w-full border-white/10 bg-white/5 hover:bg-white/10 text-white rounded-none font-mono text-xs"
             >
-              <LogOut className="w-4 h-4 mr-2" />
+              <LogOut className="w-3.5 h-3.5 mr-2" />
               Sign Out
             </Button>
           </div>
@@ -120,7 +120,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
       {/* Main content */}
       <div className="lg:ml-64">
         {/* Top bar (mobile) */}
-        <header className="lg:hidden sticky top-0 z-30 bg-black/95 backdrop-blur-xl border-b border-white/10">
+        <header className="lg:hidden sticky top-0 z-30 bg-black backdrop-blur-xl border-b border-white/10">
           <div className="flex items-center justify-between p-4">
             <button
               onClick={() => setSidebarOpen(true)}
@@ -129,10 +129,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
               <Menu className="w-6 h-6" />
             </button>
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-primary rounded-md flex items-center justify-center">
-                <span className="text-white font-bold text-lg">C</span>
-              </div>
-              <span className="text-white font-bold text-xl">CodeScope</span>
+              <span className="text-white font-bold text-lg font-mono">CodeScopeAI</span>
             </div>
             <div className="w-6" /> {/* Spacer */}
           </div>

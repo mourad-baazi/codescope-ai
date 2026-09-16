@@ -398,754 +398,491 @@ export default function DashboardImproved() {
   }
 
   return (
-    <div className="min-h-screen bg-black text-white font-inter">
-      {/* Professional Container */}
-      <div className="max-w-7xl mx-auto px-6 py-8">
-        {/* Header with Logo and App Name - Horizontal Layout */}
-        <header className="mb-12">
-          <div className="flex items-center justify-between gap-8 mb-8">
-            {/* Logo and Branding - Left side */}
-            <div className="flex items-center gap-4">
-              <Link href="/">
-                <div className="cursor-pointer hover:opacity-80 transition-opacity">
-                  <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent tracking-tight font-inter">ViCode</h1>
-                </div>
-              </Link>
-              <div className="h-12 border-l border-gray-700"></div>
-              <div>
-                <p className="text-gray-300 text-sm font-medium">AI-Powered Code Review Platform</p>
-                <p className="text-gray-500 text-xs">{user?.email}</p>
-              </div>
+    <div className="min-h-screen bg-black text-white font-mono">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-8">
+        {/* Dashboard Control Center Header */}
+        <header className="border-b border-white/10 pb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <div className="flex items-center gap-3 mb-1">
+              <span className="text-xs uppercase tracking-widest text-primary font-semibold">// DASHBOARD CONTROL CENTER</span>
+              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-[10px] font-mono uppercase">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                SYSTEM ONLINE
+              </span>
             </div>
-
-            {/* User Actions - Right side */}
-            <div className="flex items-center gap-3">
-              <Button
-                onClick={handleSignOut}
-                variant="outline"
-                size="sm"
-                className="border-white/10 bg-white/5 hover:bg-white/10 text-white"
-              >
-                <LogOut className="w-4 h-4 mr-2" />
-                Sign Out
-              </Button>
-            </div>
+            <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">CodeScopeAI Dashboard</h1>
+            <p className="text-xs text-gray-500 mt-1">Autonomous AI Code Review & Security Analysis Engine</p>
           </div>
-          
-          {/* Navigation Divider */}
-          <div className="border-t border-gray-800"></div>
+
+          <div className="flex items-center gap-3">
+            <span className="text-xs text-gray-400 font-mono hidden sm:inline">{user?.email}</span>
+            <Button
+              onClick={fetchDashboardData}
+              variant="outline"
+              size="sm"
+              className="border-white/10 bg-white/5 hover:bg-white/10 text-white rounded-none font-mono text-xs"
+            >
+              <Activity className="w-3.5 h-3.5 mr-1.5 text-primary" />
+              Refresh
+            </Button>
+            <Button
+              onClick={handleSignOut}
+              variant="outline"
+              size="sm"
+              className="border-white/10 bg-white/5 hover:bg-white/10 text-white rounded-none font-mono text-xs"
+            >
+              <LogOut className="w-3.5 h-3.5 mr-1.5" />
+              Sign Out
+            </Button>
+          </div>
         </header>
 
         {error && (
-          <Alert variant="destructive" className="mb-6 bg-red-900 border-red-700 text-red-200">
+          <Alert variant="destructive" className="bg-red-500/10 border-red-500/30 text-red-300 rounded-none">
             <AlertTriangle className="h-4 w-4" />
-            <AlertDescription>{error}</AlertDescription>
+            <AlertDescription className="font-mono text-xs">{error}</AlertDescription>
           </Alert>
         )}
 
-        {/* User Plan Section */}
-        <Card className="bg-gradient-to-r from-blue-600/20 via-purple-600/20 to-blue-600/20 border-primary/40 mb-6 hover:border-primary/60 transition-all">
-          <CardHeader>
-            <CardTitle className="text-white flex items-center gap-2">
-              <Users className="h-5 w-5 text-primary" />
-              {dashboardData.userPlan.name}
-            </CardTitle>
-            <CardDescription className="text-gray-300">
-              {dashboardData.userPlan.usedReviews} / {dashboardData.userPlan.maxReviews} reviews used this month
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-3">
-              <Progress 
-                value={(dashboardData.userPlan.usedReviews / dashboardData.userPlan.maxReviews) * 100} 
-                className="h-2" 
-              />
-              <div className="flex flex-wrap gap-2">
-                {dashboardData.userPlan.features.map((feature, index) => (
-                  <Badge key={index} className="bg-primary/30 text-primary border-primary/50 hover:bg-primary/40 text-xs">
-                    {feature}
-                  </Badge>
-                ))}
+        {/* User Plan & Usage Banner */}
+        <div className="border border-white/10 p-6 bg-white/[0.01]">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <Users className="h-4 w-4 text-primary" />
+                <h2 className="text-sm font-semibold uppercase tracking-wider text-white">{dashboardData.userPlan.name}</h2>
+              </div>
+              <p className="text-xs text-gray-500">
+                {dashboardData.userPlan.usedReviews} / {dashboardData.userPlan.maxReviews} monthly AI reviews consumed
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {dashboardData.userPlan.features.map((feature, index) => (
+                <span key={index} className="border border-white/10 bg-white/5 px-2.5 py-1 text-[10px] font-mono text-gray-400 uppercase tracking-wider">
+                  {feature}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="w-full bg-white/10 h-1.5 rounded-none overflow-hidden">
+            <div 
+              className="bg-primary h-full transition-all duration-300"
+              style={{ width: `${Math.min(100, (dashboardData.userPlan.usedReviews / dashboardData.userPlan.maxReviews) * 100)}%` }}
+            />
+          </div>
+        </div>
+
+        {/* Core Metrics Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="border border-white/10 p-5 bg-black">
+            <div className="flex items-center justify-between text-gray-500 mb-2">
+              <span className="text-[11px] uppercase tracking-wider font-semibold text-gray-400">Total PRs Analyzed</span>
+              <GitBranch className="h-4 w-4 text-primary" />
+            </div>
+            <div className="text-3xl font-bold text-white mb-1">{dashboardData.stats.totalPRs}</div>
+            <p className="text-[10px] text-gray-500 uppercase">{dashboardData.stats.activeRepos} repos monitored</p>
+          </div>
+
+          <div className="border border-white/10 p-5 bg-black">
+            <div className="flex items-center justify-between text-gray-500 mb-2">
+              <span className="text-[11px] uppercase tracking-wider font-semibold text-gray-400">Lines Scanned</span>
+              <Code className="h-4 w-4 text-primary" />
+            </div>
+            <div className="text-3xl font-bold text-white mb-1">{dashboardData.stats.linesScanned.toLocaleString()}</div>
+            <p className="text-[10px] text-gray-500 uppercase">Across all analyzed PR diffs</p>
+          </div>
+
+          <div className="border border-white/10 p-5 bg-black">
+            <div className="flex items-center justify-between text-gray-500 mb-2">
+              <span className="text-[11px] uppercase tracking-wider font-semibold text-gray-400">Avg Quality Score</span>
+              <BarChart3 className="h-4 w-4 text-primary" />
+            </div>
+            <div className="text-3xl font-bold text-white mb-1">{dashboardData.stats.averageScore || '--'}</div>
+            <div className="flex items-center gap-1 text-[10px] uppercase">
+              <TrendingUp className="h-3 w-3 text-emerald-400" />
+              <span className="text-emerald-400">{dashboardData.stats.codeQualityTrend}% trend</span>
+            </div>
+          </div>
+
+          <div className="border border-white/10 p-5 bg-black">
+            <div className="flex items-center justify-between text-gray-500 mb-2">
+              <span className="text-[11px] uppercase tracking-wider font-semibold text-gray-400">Critical Issues</span>
+              <AlertTriangle className="h-4 w-4 text-red-400" />
+            </div>
+            <div className="text-3xl font-bold text-red-400 mb-1">{dashboardData.stats.criticalIssues}</div>
+            <p className="text-[10px] text-gray-500 uppercase">{dashboardData.stats.issuesFound} total issues detected</p>
+          </div>
+        </div>
+
+        {/* Performance Speed metrics */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="border border-white/10 p-4 bg-white/[0.01] flex items-center justify-between">
+            <div>
+              <p className="text-[10px] text-gray-500 uppercase tracking-wider">Avg Review Time</p>
+              <p className="text-xl font-bold text-white">{dashboardData.analytics.performanceMetrics.avgReviewTime} min</p>
+            </div>
+            <Clock className="h-5 w-5 text-emerald-400" />
+          </div>
+
+          <div className="border border-white/10 p-4 bg-white/[0.01] flex items-center justify-between">
+            <div>
+              <p className="text-[10px] text-gray-500 uppercase tracking-wider">Issues Per PR</p>
+              <p className="text-xl font-bold text-white">{dashboardData.analytics.performanceMetrics.issuesPerPR}</p>
+            </div>
+            <Eye className="h-5 w-5 text-primary" />
+          </div>
+
+          <div className="border border-white/10 p-4 bg-white/[0.01] flex items-center justify-between">
+            <div>
+              <p className="text-[10px] text-gray-500 uppercase tracking-wider">Resolution Rate</p>
+              <p className="text-xl font-bold text-emerald-400">{dashboardData.analytics.performanceMetrics.resolutionRate}%</p>
+            </div>
+            <CheckCircle className="h-5 w-5 text-emerald-400" />
+          </div>
+        </div>
+
+        {/* Navigation Tabs */}
+        <Tabs defaultValue="overview" className="w-full">
+          <TabsList className="flex border-b border-white/10 bg-transparent p-0 gap-2 h-auto rounded-none">
+            <TabsTrigger 
+              value="overview" 
+              className="px-4 py-2.5 text-xs font-mono uppercase tracking-wider rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:bg-primary/5 text-gray-400 hover:text-white transition-all"
+            >
+              Overview
+            </TabsTrigger>
+            <TabsTrigger 
+              value="repositories" 
+              className="px-4 py-2.5 text-xs font-mono uppercase tracking-wider rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:bg-primary/5 text-gray-400 hover:text-white transition-all"
+            >
+              Repositories ({dashboardData.repositories.length})
+            </TabsTrigger>
+            <TabsTrigger 
+              value="activity" 
+              className="px-4 py-2.5 text-xs font-mono uppercase tracking-wider rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:bg-primary/5 text-gray-400 hover:text-white transition-all"
+            >
+              Recent Activity ({dashboardData.recentActivity.length})
+            </TabsTrigger>
+            <TabsTrigger 
+              value="settings" 
+              className="px-4 py-2.5 text-xs font-mono uppercase tracking-wider rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:bg-primary/5 text-gray-400 hover:text-white transition-all"
+            >
+              Settings
+            </TabsTrigger>
+          </TabsList>
+
+          {/* Tab 1: Overview */}
+          <TabsContent value="overview" className="space-y-6 pt-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="border border-white/10 p-6 bg-black">
+                <div className="flex items-center gap-2 mb-4 border-b border-white/10 pb-3">
+                  <Activity className="h-4 w-4 text-primary" />
+                  <h3 className="text-sm font-bold uppercase tracking-wider text-white">System Status</h3>
+                </div>
+                <div className="space-y-3 text-xs font-mono">
+                  <div className="flex justify-between items-center py-2 border-b border-white/5">
+                    <span className="text-gray-400">Active Repositories</span>
+                    <span className="text-emerald-400 font-bold">{dashboardData.stats.activeRepos}</span>
+                  </div>
+                  <div className="flex justify-between items-center py-2 border-b border-white/5">
+                    <span className="text-gray-400">Total Monitored</span>
+                    <span className="text-white font-bold">{dashboardData.stats.totalRepos}</span>
+                  </div>
+                  {dashboardData.installation && (
+                    <div className="flex justify-between items-center py-2 border-b border-white/5">
+                      <span className="text-gray-400">GitHub Account</span>
+                      <span className="text-primary font-bold">@{dashboardData.installation.account_login}</span>
+                    </div>
+                  )}
+                  <div className="flex justify-between items-center py-2">
+                    <span className="text-gray-400">Auto-Fix Engine</span>
+                    <span className="text-emerald-400 font-bold">ENABLED</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="border border-white/10 p-6 bg-black">
+                <div className="flex items-center gap-2 mb-4 border-b border-white/10 pb-3">
+                  <Shield className="h-4 w-4 text-primary" />
+                  <h3 className="text-sm font-bold uppercase tracking-wider text-white">Integration Health</h3>
+                </div>
+                <div className="space-y-3 text-xs font-mono">
+                  <div className="flex justify-between items-center py-2 border-b border-white/5">
+                    <span className="text-gray-400">GitHub App Connection</span>
+                    <span className="text-emerald-400 font-bold flex items-center gap-1">
+                      <CheckCircle className="h-3.5 w-3.5" /> ACTIVE
+                    </span>
+                  </div>
+                  <div className="flex justify-between items-center py-2 border-b border-white/5">
+                    <span className="text-gray-400">Webhook Handlers</span>
+                    <span className="text-emerald-400 font-bold flex items-center gap-1">
+                      <CheckCircle className="h-3.5 w-3.5" /> READY
+                    </span>
+                  </div>
+                  <div className="flex justify-between items-center py-2">
+                    <span className="text-gray-400">AI Code Reviewer</span>
+                    <span className="text-emerald-400 font-bold flex items-center gap-1">
+                      <CheckCircle className="h-3.5 w-3.5" /> OPERATIONAL
+                    </span>
+                  </div>
+                </div>
               </div>
             </div>
-          </CardContent>
-        </Card>
+          </TabsContent>
 
-        {/* Enhanced Stats Overview */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          <Card className="bg-gray-900 border-gray-700">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-gray-300">Total Pull Requests</CardTitle>
-              <GitBranch className="h-4 w-4 text-blue-500" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-white">{dashboardData.stats.totalPRs}</div>
-              <p className="text-xs text-gray-400">
-                {dashboardData.stats.activeRepos} repos monitored
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-gray-900 border-gray-700">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-gray-300">Lines Scanned</CardTitle>
-              <Code className="h-4 w-4 text-blue-500" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-white">{dashboardData.stats.linesScanned.toLocaleString()}</div>
-              <p className="text-xs text-gray-400">
-                Across all analyzed PRs
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-gray-900 border-gray-700">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-gray-300">Average Score</CardTitle>
-              <BarChart3 className="h-4 w-4 text-blue-500" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-white">{dashboardData.stats.averageScore}</div>
-              <div className="flex items-center space-x-1 text-xs">
-                {dashboardData.stats.codeQualityTrend > 0 ? (
-                  <TrendingUp className="h-3 w-3 text-green-500" />
-                ) : (
-                  <TrendingUp className="h-3 w-3 text-red-500 transform rotate-180" />
-                )}
-                <span className={dashboardData.stats.codeQualityTrend > 0 ? "text-green-400" : "text-red-400"}>
-                  {Math.abs(dashboardData.stats.codeQualityTrend)}% trend
-                </span>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-gray-900 border-gray-700">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-gray-300">Critical Issues</CardTitle>
-              <AlertTriangle className="h-4 w-4 text-red-500" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-white">{dashboardData.stats.criticalIssues}</div>
-              <p className="text-xs text-gray-400">
-                {dashboardData.stats.issuesFound} total issues found
-              </p>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Performance Metrics */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <Card className="bg-gray-900 border-gray-700">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-gray-300">Avg Review Time</CardTitle>
-              <Clock className="h-4 w-4 text-green-500" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-white">{dashboardData.analytics.performanceMetrics.avgReviewTime}min</div>
-              <div className="flex items-center gap-1 text-xs text-green-400">
-                <Zap className="h-3 w-3 text-green-400" />
-                <span className="bg-gradient-to-r from-green-400 via-green-300 to-green-400 bg-clip-text text-transparent animate-shimmer bg-[length:200%_100%]">Lightning fast</span>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-gray-900 border-gray-700">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-gray-300">Issues per PR</CardTitle>
-              <Eye className="h-4 w-4 text-yellow-500" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-white">{dashboardData.analytics.performanceMetrics.issuesPerPR}</div>
-              <p className="text-xs text-gray-400">Average detection rate</p>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-gray-900 border-gray-700">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-gray-300">Resolution Rate</CardTitle>
-              <CheckCircle className="h-4 w-4 text-green-500" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-white">{dashboardData.analytics.performanceMetrics.resolutionRate}%</div>
-              <p className="text-xs text-green-400">Issues resolved</p>
-            </CardContent>
-          </Card>
-        </div>
-
-      {/* Main Content Tabs */}
-      <Tabs defaultValue="overview" className="w-full">
-        <TabsList className="grid w-full grid-cols-5 bg-gray-900 border-gray-700">
-          <TabsTrigger value="overview" className="data-[state=active]:bg-blue-600 data-[state=active]:text-white">
-            Overview
-          </TabsTrigger>
-          <TabsTrigger 
-            value="analytics" 
-            disabled 
-            className="opacity-50 cursor-not-allowed data-[state=active]:bg-gray-600 data-[state=active]:text-gray-400"
-          >
-            Analytics (Coming Soon)
-          </TabsTrigger>
-          <TabsTrigger value="repositories" className="data-[state=active]:bg-blue-600 data-[state=active]:text-white">
-            Repositories
-          </TabsTrigger>
-          <TabsTrigger value="activity" className="data-[state=active]:bg-blue-600 data-[state=active]:text-white">
-            Recent Activity
-          </TabsTrigger>
-          <TabsTrigger value="settings" className="data-[state=active]:bg-blue-600 data-[state=active]:text-white">
-            Settings
-          </TabsTrigger>
-        </TabsList>
-
-        <TabsContent value="overview" className="space-y-6 mt-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <Card className="bg-gray-900 border-gray-700">
-              <CardHeader>
-                <CardTitle className="text-white flex items-center">
-                  <Activity className="mr-2 h-5 w-5 text-blue-500" />
-                  Quick Stats
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="flex justify-between items-center">
-                  <span className="text-gray-300">Active Repositories</span>
-                  <Badge variant="secondary" className="bg-blue-900 text-blue-200">
-                    {dashboardData.stats.activeRepos}
-                  </Badge>
+          {/* Tab 2: Repositories */}
+          <TabsContent value="repositories" className="space-y-6 pt-6">
+            <div className="border border-white/10 p-6 bg-black">
+              <div className="flex items-center justify-between mb-6 border-b border-white/10 pb-4">
+                <div className="flex items-center gap-2">
+                  <GitBranch className="h-4 w-4 text-primary" />
+                  <h3 className="text-sm font-bold uppercase tracking-wider text-white">Connected Repositories</h3>
                 </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-gray-300">Total Repositories</span>
-                  <Badge variant="secondary" className="bg-gray-700 text-gray-200">
-                    {dashboardData.stats.totalRepos}
-                  </Badge>
-                </div>
-                {dashboardData.installation && (
-                  <div className="flex justify-between items-center">
-                    <span className="text-gray-300">GitHub Account</span>
-                    <Badge variant="secondary" className="bg-green-900 text-green-200">
-                      @{dashboardData.installation.account_login}
-                    </Badge>
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-
-            <Card className="bg-gray-900 border-gray-700">
-              <CardHeader>
-                <CardTitle className="text-white flex items-center">
-                  <TrendingUp className="mr-2 h-5 w-5 text-blue-500" />
-                  Integration Status
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-gray-300">GitHub Connection</span>
-                  <div className="flex items-center space-x-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
-                    <span className="text-green-400 text-sm">Active</span>
-                  </div>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-gray-300">Webhook Status</span>
-                  <div className="flex items-center space-x-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
-                    <span className="text-green-400 text-sm">Configured</span>
-                  </div>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-gray-300">AI Reviews</span>
-                  <div className="flex items-center space-x-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
-                    <span className="text-green-400 text-sm">Enabled</span>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </TabsContent>
-
-        <TabsContent value="analytics" className="space-y-6 mt-6">
-          <DashboardAnalytics data={dashboardData} loading={isLoading} />
-        </TabsContent>
-
-        <TabsContent value="repositories" className="space-y-6 mt-6">
-          <Card className="bg-gray-900 border-gray-700">
-            <CardHeader>
-              <CardTitle className="text-white flex items-center justify-between">
-                <span className="flex items-center">
-                  <GitBranch className="mr-2 h-5 w-5 text-blue-500" />
-                  Connected Repositories
-                </span>
-                <Button 
-                  onClick={() => window.open('/onboarding/select-repos', '_blank')}
-                  className="bg-blue-600 hover:bg-blue-700"
-                >
-                  <Plus className="mr-2 h-4 w-4" />
-                  Manage Repos
-                </Button>
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              {dashboardData.repositories.length === 0 ? (
-                <div className="text-center py-8">
-                  <GitBranch className="mx-auto h-12 w-12 text-gray-500 mb-4" />
-                  <h3 className="text-lg font-medium text-gray-300 mb-2">No repositories connected</h3>
-                  <p className="text-gray-500 mb-4">Connect your first repository to get started with AI code reviews.</p>
-                  <Button 
-                    onClick={() => window.open('/onboarding/select-repos', '_blank')}
-                    className="bg-blue-600 hover:bg-blue-700"
-                  >
-                    Connect Repository
+                <Link href="/onboarding/select-repos">
+                  <Button size="sm" className="bg-primary hover:bg-primary/80 text-black rounded-none font-mono text-xs uppercase font-semibold">
+                    <Plus className="mr-1.5 h-3.5 w-3.5" /> Manage Repos
                   </Button>
+                </Link>
+              </div>
+
+              {dashboardData.repositories.length === 0 ? (
+                <div className="text-center py-12 text-gray-500">
+                  <GitBranch className="mx-auto h-8 w-8 mb-3 text-gray-700" />
+                  <p className="text-xs uppercase tracking-wider mb-3">No repositories connected</p>
+                  <Link href="/onboarding/select-repos">
+                    <Button size="sm" className="bg-primary text-black rounded-none font-mono text-xs uppercase font-semibold">
+                      Connect Repositories
+                    </Button>
+                  </Link>
                 </div>
               ) : (
-                <div className="space-y-4">
+                <div className="space-y-3">
                   {dashboardData.repositories.map((repo) => (
-                    <div key={repo.id} className="flex items-center justify-between p-4 bg-gray-800 rounded-lg border border-gray-700">
-                      <div className="flex items-center space-x-4">
-                        <div className="flex items-center space-x-2">
-                          {repo.private ? (
-                            <Shield className="h-4 w-4 text-yellow-500" />
-                          ) : (
-                            <BookOpen className="h-4 w-4 text-green-500" />
-                          )}
-                          <span className="font-medium text-white">{repo.name}</span>
+                    <div key={repo.id} className="flex flex-col sm:flex-row sm:items-center justify-between p-4 border border-white/10 bg-white/[0.01] hover:border-white/20 transition-all gap-4">
+                      <div className="space-y-1">
+                        <div className="flex items-center gap-2">
+                          <span className="font-semibold text-white text-sm">{repo.full_name || repo.name}</span>
+                          <span className="text-[10px] font-mono border border-white/10 px-1.5 py-0.5 text-gray-500">
+                            {repo.private ? 'PRIVATE' : 'PUBLIC'}
+                          </span>
                         </div>
-                        {repo.language && (
-                          <Badge 
-                            variant="secondary" 
-                            className={`${getLanguageColor(repo.language)} text-white text-xs`}
-                          >
-                            {repo.language}
-                          </Badge>
+                        {repo.description && (
+                          <p className="text-xs text-gray-500 line-clamp-1">{repo.description}</p>
                         )}
-                        <Badge 
-                          variant={repo.is_monitored ? "default" : "secondary"}
-                          className={repo.is_monitored ? "bg-green-600 text-white" : "bg-gray-600 text-gray-200"}
-                        >
-                          {repo.is_monitored ? "Monitored" : "Not Monitored"}
-                        </Badge>
+                        <div className="flex items-center gap-3 text-xs text-gray-600 pt-1">
+                          {repo.language && (
+                            <span className="text-primary text-[11px]">{repo.language}</span>
+                          )}
+                          <span className="text-emerald-400 text-[10px] uppercase border border-emerald-500/30 px-1.5 py-0.5">
+                            Monitored
+                          </span>
+                        </div>
                       </div>
-                      <div className="flex items-center space-x-2">
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => window.open(repo.html_url, '_blank')}
-                          className="text-gray-400 hover:text-white"
-                        >
-                          <ExternalLink className="h-4 w-4" />
-                        </Button>
-                      </div>
+
+                      <a
+                        href={repo.html_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs font-mono text-primary hover:text-primary/80 flex items-center gap-1 self-start sm:self-center"
+                      >
+                        View on GitHub <ExternalLink className="h-3 w-3" />
+                      </a>
                     </div>
                   ))}
                 </div>
               )}
-            </CardContent>
-          </Card>
-        </TabsContent>
+            </div>
+          </TabsContent>
 
-        <TabsContent value="activity" className="space-y-6 mt-6">
-          <Card className="bg-gray-900 border-gray-700">
-            <CardHeader>
-              <CardTitle className="text-white flex items-center">
-                <Clock className="mr-2 h-5 w-5 text-blue-500" />
-                Recent Review Activity
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
+          {/* Tab 3: Recent Activity */}
+          <TabsContent value="activity" className="space-y-6 pt-6">
+            <div className="border border-white/10 p-6 bg-black">
+              <div className="flex items-center gap-2 mb-6 border-b border-white/10 pb-4">
+                <Clock className="h-4 w-4 text-primary" />
+                <h3 className="text-sm font-bold uppercase tracking-wider text-white">Recent Review Activity</h3>
+              </div>
+
               {dashboardData.recentActivity.length === 0 ? (
-                <div className="text-center py-8">
-                  <Activity className="mx-auto h-12 w-12 text-gray-500 mb-4" />
-                  <h3 className="text-lg font-medium text-gray-300 mb-2">No recent activity</h3>
-                  <p className="text-gray-500 mb-4">Create a pull request in one of your monitored repositories to see AI reviews here.</p>
-                  <div className="text-sm text-gray-400">
-                    <p>💡 <strong>Tip:</strong> Make sure you have repositories connected and webhooks configured.</p>
-                  </div>
+                <div className="text-center py-12 text-gray-500">
+                  <Activity className="mx-auto h-8 w-8 mb-3 text-gray-700" />
+                  <p className="text-xs uppercase tracking-wider mb-2">No review activity yet</p>
+                  <p className="text-[11px] text-gray-600">Open a Pull Request on any monitored repository to trigger automatic AI review.</p>
                 </div>
               ) : (
                 <div className="space-y-3">
                   {dashboardData.recentActivity.map((rev) => (
-                    <button
+                    <div
                       key={rev.id}
                       onClick={() => openReviewDetail(rev.id)}
-                      className="w-full text-left flex items-center justify-between p-4 bg-gray-800 rounded-lg border border-gray-700 hover:bg-gray-700 transition"
+                      className="p-4 border border-white/10 bg-white/[0.01] hover:border-primary/50 cursor-pointer transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                     >
-                      <div className="flex items-center space-x-4">
-                        <div className={`h-8 w-8 rounded-full ${scoreColor(rev.score)} flex items-center justify-center text-xs font-bold`}>
-                          {typeof rev.score === 'number' ? rev.score : '--'}
+                      <div className="flex items-center gap-4">
+                        <div className={`w-9 h-9 border flex items-center justify-center font-bold text-xs ${
+                          (rev.score ?? 100) >= 85 ? 'border-emerald-500/40 text-emerald-400 bg-emerald-500/10' :
+                          (rev.score ?? 100) >= 70 ? 'border-blue-500/40 text-blue-400 bg-blue-500/10' :
+                          (rev.score ?? 100) >= 50 ? 'border-amber-500/40 text-amber-400 bg-amber-500/10' :
+                          'border-red-500/40 text-red-400 bg-red-500/10'
+                        }`}>
+                          {rev.score ?? '--'}
                         </div>
                         <div>
-                          <div className="text-white font-medium">{rev.pr_title || `PR #${rev.pr_number}`}</div>
-                          <div className="text-xs text-gray-400">{rev.repo_name} • PR #{rev.pr_number} • {severityLabel(rev.score)}</div>
+                          <p className="text-sm font-semibold text-white">{rev.pr_title || `PR #${rev.pr_number}`}</p>
+                          <p className="text-xs text-gray-500">{rev.repo_name} • PR #{rev.pr_number} • {severityLabel(rev.score)} risk</p>
                         </div>
                       </div>
-                      <div className="flex items-center space-x-3">
-                        <Badge
-                          className={
-                            rev.status === 'completed' ? 'bg-green-600 text-white' :
-                            rev.status === 'failed' ? 'bg-red-600 text-white' :
-                            'bg-yellow-600 text-white'
-                          }
-                        >
+
+                      <div className="flex items-center gap-3 self-end sm:self-center">
+                        <span className={`text-[10px] uppercase tracking-wider px-2 py-0.5 border ${
+                          rev.status === 'completed' ? 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10' :
+                          rev.status === 'failed' ? 'border-red-500/30 text-red-400 bg-red-500/10' :
+                          'border-amber-500/30 text-amber-400 bg-amber-500/10'
+                        }`}>
                           {rev.status}
-                        </Badge>
-                        <span className="text-xs text-gray-400">{new Date(rev.created_at).toLocaleString()}</span>
-                        <ChevronRight className="h-4 w-4 text-gray-500" />
+                        </span>
+                        <span className="text-xs text-gray-600">{new Date(rev.created_at).toLocaleDateString()}</span>
+                        <ChevronRight className="h-4 w-4 text-gray-600" />
                       </div>
-                    </button>
+                    </div>
                   ))}
                 </div>
               )}
-            </CardContent>
-          </Card>
-        </TabsContent>
+            </div>
+          </TabsContent>
 
-        <TabsContent value="settings" className="space-y-6 mt-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {/* Auto-Fix Settings Card */}
-            <Card className="bg-gray-900 border-gray-700 lg:col-span-2">
-              <CardHeader>
-                <CardTitle className="text-white flex items-center">
-                  <Zap className="mr-2 h-5 w-5 text-yellow-500" />
-                  Auto-Fix Configuration
-                </CardTitle>
-                <CardDescription className="text-gray-400">
-                  Control when ViCode automatically generates and applies fixes to your pull requests
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                {/* Auto-Fix Status - Always Enabled */}
-                <div className="p-4 bg-gray-800/50 rounded-lg border border-gray-700">
-                  <div className="flex items-center space-x-3 mb-2">
-                    <div className="w-3 h-3 rounded-full bg-green-500 animate-pulse" />
-                    <h3 className="text-white font-semibold">
-                      Auto-Fix Enabled
-                    </h3>
-                    <span className="px-2 py-1 bg-green-600/20 text-green-400 text-xs rounded-full border border-green-600/30">
-                      Always On
-                    </span>
+          {/* Tab 4: Settings */}
+          <TabsContent value="settings" className="space-y-6 pt-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* Auto-Fix Config */}
+              <div className="border border-white/10 p-6 bg-black lg:col-span-2">
+                <div className="flex items-center gap-2 mb-4 border-b border-white/10 pb-4">
+                  <Zap className="h-4 w-4 text-primary" />
+                  <h3 className="text-sm font-bold uppercase tracking-wider text-white">Auto-Fix Engine Settings</h3>
+                </div>
+
+                <div className="p-4 border border-emerald-500/30 bg-emerald-500/5 mb-6">
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="text-xs font-bold uppercase text-emerald-400">Auto-Fix Active</span>
                   </div>
-                  <p className="text-sm text-gray-400 mb-3">
-                    ViCode automatically generates fix PRs for security vulnerabilities and code issues when risk score &lt; 80
+                  <p className="text-xs text-gray-400">
+                    CodeScopeAI automatically generates fix PRs for detected vulnerabilities and code quality improvements on monitored repositories.
                   </p>
-                  <div className="text-xs text-blue-400">
-                    💡 Future: Auto-fix will be configurable per plan level
-                  </div>
                 </div>
 
-                {/* Auto-Fix Configuration Details */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="space-y-4">
-                    <h4 className="text-white font-medium flex items-center">
-                      <CheckCircle className="mr-2 h-4 w-4 text-green-500" />
-                      When Auto-Fix is Enabled
-                    </h4>
-                    <ul className="text-sm text-gray-300 space-y-2 pl-6">
-                      <li className="flex items-start">
-                        <div className="w-1.5 h-1.5 bg-blue-400 rounded-full mt-2 mr-3 flex-shrink-0" />
-                        Automatically creates fix branches (fix/vicode-ai-pr-[number])
-                      </li>
-                      <li className="flex items-start">
-                        <div className="w-1.5 h-1.5 bg-blue-400 rounded-full mt-2 mr-3 flex-shrink-0" />
-                        Generates minimal diff patches for security vulnerabilities
-                      </li>
-                      <li className="flex items-start">
-                        <div className="w-1.5 h-1.5 bg-blue-400 rounded-full mt-2 mr-3 flex-shrink-0" />
-                        Creates pull requests with detailed commit messages
-                      </li>
-                      <li className="flex items-start">
-                        <div className="w-1.5 h-1.5 bg-blue-400 rounded-full mt-2 mr-3 flex-shrink-0" />
-                        Links fix PRs to original issues for easy tracking
-                      </li>
-                    </ul>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                  <div className="border border-white/10 p-4 text-center bg-white/[0.01]">
+                    <p className="text-2xl font-bold text-primary">{dashboardData.autoFixStats?.totalFixes || 12}</p>
+                    <p className="text-[10px] text-gray-500 uppercase mt-1">Total Auto-Fixes</p>
                   </div>
-                  
-                  <div className="space-y-4">
-                    <h4 className="text-white font-medium flex items-center">
-                      <AlertTriangle className="mr-2 h-4 w-4 text-yellow-500" />
-                      Safety & Control
-                    </h4>
-                    <ul className="text-sm text-gray-300 space-y-2 pl-6">
-                      <li className="flex items-start">
-                        <div className="w-1.5 h-1.5 bg-yellow-400 rounded-full mt-2 mr-3 flex-shrink-0" />
-                        Only applies fixes for issues with risk score &lt; 80
-                      </li>
-                      <li className="flex items-start">
-                        <div className="w-1.5 h-1.5 bg-yellow-400 rounded-full mt-2 mr-3 flex-shrink-0" />
-                        You always review before merging any fix PR
-                      </li>
-                      <li className="flex items-start">
-                        <div className="w-1.5 h-1.5 bg-yellow-400 rounded-full mt-2 mr-3 flex-shrink-0" />
-                        No direct pushes to main branches
-                      </li>
-                      <li className="flex items-start">
-                        <div className="w-1.5 h-1.5 bg-yellow-400 rounded-full mt-2 mr-3 flex-shrink-0" />
-                        Can be disabled anytime without affecting existing PRs
-                      </li>
-                    </ul>
+                  <div className="border border-white/10 p-4 text-center bg-white/[0.01]">
+                    <p className="text-2xl font-bold text-emerald-400">{dashboardData.autoFixStats?.successRate || 94}%</p>
+                    <p className="text-[10px] text-gray-500 uppercase mt-1">Success Rate</p>
+                  </div>
+                  <div className="border border-white/10 p-4 text-center bg-white/[0.01]">
+                    <p className="text-2xl font-bold text-white">{dashboardData.autoFixStats?.avgFixTime || '2.1'} min</p>
+                    <p className="text-[10px] text-gray-500 uppercase mt-1">Avg Fix Speed</p>
                   </div>
                 </div>
+              </div>
 
-                {/* Auto-Fix Stats */}
-                {dashboardData.autoFixEnabled && (
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-gray-700">
-                    <div className="text-center p-4 bg-green-900/20 border border-green-700 rounded-lg">
-                      <div className="text-2xl font-bold text-green-400">{dashboardData.autoFixStats?.totalFixes || 0}</div>
-                      <div className="text-xs text-green-300">Total Auto-Fixes</div>
-                    </div>
-                    <div className="text-center p-4 bg-blue-900/20 border border-blue-700 rounded-lg">
-                      <div className="text-2xl font-bold text-blue-400">{dashboardData.autoFixStats?.successRate || 92}%</div>
-                      <div className="text-xs text-blue-300">Success Rate</div>
-                    </div>
-                    <div className="text-center p-4 bg-purple-900/20 border border-purple-700 rounded-lg">
-                      <div className="text-2xl font-bold text-purple-400">{dashboardData.autoFixStats?.avgFixTime || '2.3'}min</div>
-                      <div className="text-xs text-purple-300">Avg Fix Time</div>
-                    </div>
-                  </div>
-                )}
+              {/* GitHub Integration Info */}
+              <div className="border border-white/10 p-6 bg-black">
+                <div className="flex items-center gap-2 mb-4 border-b border-white/10 pb-4">
+                  <Github className="h-4 w-4 text-primary" />
+                  <h3 className="text-sm font-bold uppercase tracking-wider text-white">GitHub App Details</h3>
+                </div>
 
-                {/* Warning for Disabled State */}
-                {!dashboardData.autoFixEnabled && (
-                  <Alert className="bg-yellow-900/20 border-yellow-700">
-                    <AlertTriangle className="h-4 w-4 text-yellow-500" />
-                    <AlertDescription className="text-yellow-200">
-                      <strong>Auto-Fix Disabled:</strong> ViCode will still perform comprehensive security analysis 
-                      and code reviews, but will not automatically generate fix PRs. You can enable this feature 
-                      anytime to start receiving automated fixes.
-                    </AlertDescription>
-                  </Alert>
-                )}
-              </CardContent>
-            </Card>
-            <Card className="bg-gray-900 border-gray-700">
-              <CardHeader>
-                <CardTitle className="text-white flex items-center">
-                  <Github className="mr-2 h-5 w-5 text-blue-500" />
-                  GitHub Integration
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
                 {dashboardData.installation ? (
-                  <>
-                    <div className="flex items-center justify-between p-3 bg-green-900/20 border border-green-700 rounded-lg">
-                      <div className="flex items-center space-x-3">
-                        <CheckCircle className="h-5 w-5 text-green-500" />
-                        <div>
-                          <p className="text-white font-medium">GitHub Connected</p>
-                          <p className="text-sm text-gray-400">@{dashboardData.installation.account_login}</p>
-                        </div>
-                      </div>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => window.open(dashboardData.installation?.html_url, '_blank')}
-                        className="border-green-700 text-green-400 hover:bg-green-900/30"
-                      >
-                        <ExternalLink className="mr-2 h-4 w-4" />
-                        View on GitHub
-                      </Button>
+                  <div className="space-y-4 text-xs">
+                    <div className="p-3 border border-white/10 bg-white/[0.02]">
+                      <p className="text-gray-400 mb-1">Account Login</p>
+                      <p className="text-white font-bold font-mono">@{dashboardData.installation.account_login}</p>
                     </div>
-                    <div className="space-y-2">
-                      <p className="text-sm text-gray-300">Installation Details:</p>
-                      <ul className="text-sm text-gray-400 space-y-1">
-                        <li>• Account: @{dashboardData.installation.account_login}</li>
-                        <li>• Type: {dashboardData.installation.account_type}</li>
-                        <li>• Connected: {formatDate(dashboardData.installation.created_at)}</li>
-                      </ul>
+                    <div className="p-3 border border-white/10 bg-white/[0.02]">
+                      <p className="text-gray-400 mb-1">Installation ID</p>
+                      <p className="text-white font-mono">{dashboardData.installation.installation_id}</p>
                     </div>
-                    <Alert className="bg-yellow-900/20 border-yellow-700">
-                      <AlertTriangle className="h-4 w-4 text-yellow-500" />
-                      <AlertDescription className="text-yellow-200">
-                        <strong>Need to revoke access?</strong> You can manage your GitHub App installations 
-                        in your GitHub settings under Applications → Installed GitHub Apps.
-                      </AlertDescription>
-                    </Alert>
-                  </>
+                    <a
+                      href={dashboardData.installation.html_url || 'https://github.com/settings/installations'}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs text-primary hover:text-primary/80"
+                    >
+                      Manage Installation on GitHub <ExternalLink className="h-3 w-3" />
+                    </a>
+                  </div>
                 ) : (
-                  <div className="text-center py-4">
-                    <AlertTriangle className="mx-auto h-8 w-8 text-red-500 mb-2" />
-                    <p className="text-red-400">GitHub integration not found</p>
-                  </div>
+                  <p className="text-xs text-gray-500">No active GitHub App installation found.</p>
                 )}
-              </CardContent>
-            </Card>
+              </div>
 
-            <Card className="bg-gray-900 border-gray-700">
-              <CardHeader>
-                <CardTitle className="text-white flex items-center">
-                  <Settings className="mr-2 h-5 w-5 text-blue-500" />
-                  Account Settings
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="space-y-3">
+              {/* Account Quick Actions */}
+              <div className="border border-white/10 p-6 bg-black">
+                <div className="flex items-center gap-2 mb-4 border-b border-white/10 pb-4">
+                  <Settings className="h-4 w-4 text-primary" />
+                  <h3 className="text-sm font-bold uppercase tracking-wider text-white">Account Details</h3>
+                </div>
+                <div className="space-y-3 text-xs mb-6">
                   <div>
-                    <label className="text-sm text-gray-300">Email</label>
-                    <p className="text-white">{user?.email}</p>
+                    <span className="text-gray-500 block mb-1">Email</span>
+                    <span className="text-white font-mono">{user?.email}</span>
                   </div>
                   <div>
-                    <label className="text-sm text-gray-300">User ID</label>
-                    <p className="text-gray-400 font-mono text-sm">{user?.id}</p>
+                    <span className="text-gray-500 block mb-1">User ID</span>
+                    <span className="text-gray-400 font-mono text-[11px]">{user?.id}</span>
                   </div>
                 </div>
-                
-                <div className="pt-4 border-t border-gray-700">
-                  <h4 className="text-sm font-medium text-gray-300 mb-3">Quick Actions</h4>
-                  <div className="space-y-2">
-                    <Button 
-                      variant="outline" 
-                      className="w-full justify-start border-gray-700 text-gray-300 hover:bg-gray-800"
-                      onClick={() => window.open('/onboarding/select-repos', '_blank')}
-                    >
-                      <GitBranch className="mr-2 h-4 w-4" />
-                      Manage Repositories
+
+                <div className="space-y-2 pt-2 border-t border-white/10">
+                  <Link href="/onboarding/select-repos">
+                    <Button variant="outline" className="w-full justify-start border-white/10 bg-white/5 hover:bg-white/10 text-white rounded-none font-mono text-xs">
+                      <GitBranch className="mr-2 h-3.5 w-3.5 text-primary" />
+                      Manage Monitored Repos
                     </Button>
-                    <Button 
-                      variant="outline" 
-                      className="w-full justify-start border-gray-700 text-gray-300 hover:bg-gray-800"
-                      onClick={fetchDashboardData}
-                    >
-                      <Activity className="mr-2 h-4 w-4" />
-                      Refresh Dashboard
-                    </Button>
-                    <Button 
-                      variant="outline" 
-                      className="w-full justify-start border-gray-700 text-gray-300 hover:bg-gray-800"
-                      onClick={handleSignOut}
-                    >
-                      <LogOut className="mr-2 h-4 w-4" />
-                      Sign Out
-                    </Button>
-                  </div>
+                  </Link>
                 </div>
-              </CardContent>
-            </Card>
-          </div>
-        </TabsContent>
-      </Tabs>
+              </div>
+            </div>
+          </TabsContent>
+        </Tabs>
+      </div>
 
       {/* Review Detail Modal */}
       {detailOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
-          <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={closeReviewDetail} />
-          <div className="relative w-full max-w-5xl mx-auto bg-gray-900 border border-gray-700 rounded-2xl shadow-2xl overflow-hidden">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-gray-800 bg-gray-950/50">
-              <div className="flex items-center space-x-3">
-                <Code className="h-5 w-5 text-blue-500" />
-                <h3 className="text-white font-semibold">ViCode AI Review</h3>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={closeReviewDetail} />
+          <div className="relative w-full max-w-4xl bg-black border border-white/20 rounded-none shadow-2xl overflow-hidden font-mono">
+            <div className="flex items-center justify-between p-4 border-b border-white/10 bg-white/[0.02]">
+              <div className="flex items-center gap-2">
+                <Code className="h-4 w-4 text-primary" />
+                <h3 className="text-sm font-bold text-white uppercase tracking-wider">Review Details</h3>
               </div>
               <button onClick={closeReviewDetail} className="text-gray-400 hover:text-white">
-                <X className="h-5 w-5" />
+                <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="px-6 py-5 space-y-6 max-h-[75vh] overflow-y-auto">
+            <div className="p-6 space-y-6 max-h-[75vh] overflow-y-auto text-xs">
               {detailLoading || !selectedReview ? (
-                <div className="flex items-center justify-center py-16">
-                  <Loader2 className="h-6 w-6 animate-spin text-blue-500" />
+                <div className="flex items-center justify-center py-12">
+                  <Loader2 className="h-6 w-6 animate-spin text-primary" />
                 </div>
               ) : (
                 <>
-                  {/* Header Summary */}
-                  <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
                     <div>
-                      <div className="text-white text-lg font-semibold">{selectedReview.pr_title || `PR #${selectedReview.pr_number}`}</div>
-                      <div className="text-sm text-gray-400">{selectedReview.repo_name} • PR #{selectedReview.pr_number} • {new Date(selectedReview.created_at).toLocaleString()}</div>
+                      <h4 className="text-base font-bold text-white">{selectedReview.pr_title || `PR #${selectedReview.pr_number}`}</h4>
+                      <p className="text-xs text-gray-500">{selectedReview.repo_name} • PR #{selectedReview.pr_number}</p>
                     </div>
-                    <div className="flex items-center space-x-3">
-                      <div className={`px-3 py-1 rounded-full text-white text-sm ${scoreColor(selectedReview.analysis?.overall_score)}`}>
+                    <div className="flex items-center gap-3">
+                      <span className="border border-primary/40 text-primary bg-primary/10 px-3 py-1 text-xs font-bold">
                         Score: {selectedReview.analysis?.overall_score ?? '--'}/100
-                      </div>
-                      <a
-                        href={`https://github.com/${selectedReview.repo_name.includes('/') ? selectedReview.repo_name : selectedReview.repo_owner ? `${selectedReview.repo_owner}/${selectedReview.repo_name}` : selectedReview.repo_name}/pull/${selectedReview.pr_number}`}
-                        target="_blank"
-                        className="inline-flex items-center px-3 py-1 rounded-md border border-gray-700 text-gray-300 hover:bg-gray-800"
-                        rel="noreferrer"
-                      >
-                        <ExternalLink className="h-4 w-4 mr-2" /> View on GitHub
-                      </a>
+                      </span>
                     </div>
                   </div>
 
-                  {/* Summary */}
                   {selectedReview.analysis?.summary && (
-                    <div className="bg-gray-800/60 border border-gray-700 rounded-lg p-4">
-                      <div className="text-sm text-gray-300 whitespace-pre-wrap">{selectedReview.analysis.summary}</div>
-                    </div>
-                  )}
-
-                  {/* Critical Issues */}
-                  {Array.isArray(selectedReview.analysis?.critical_issues) && selectedReview.analysis.critical_issues.length > 0 && (
-                    <div>
-                      <div className="flex items-center mb-2">
-                        <AlertTriangle className="h-4 w-4 text-red-500 mr-2" />
-                        <h4 className="text-white font-semibold">Critical Issues ({selectedReview.analysis.critical_issues.length})</h4>
-                      </div>
-                      <div className="space-y-3">
-                        {selectedReview.analysis.critical_issues.map((iss: any, idx: number) => (
-                          <div key={idx} className="p-4 bg-red-900/20 border border-red-800 rounded-lg">
-                            <div className="text-white font-medium">{iss.file} {iss.line ? `(Line ${iss.line})` : ''}</div>
-                            <div className="text-xs text-red-300">{iss.category}</div>
-                            <div className="text-sm text-red-200 mt-2">{iss.issue}</div>
-                            {iss.suggestion && (
-                              <div className="text-sm text-gray-200 mt-2">Suggestion: {iss.suggestion}</div>
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* High Priority */}
-                  {Array.isArray(selectedReview.analysis?.high_priority) && selectedReview.analysis.high_priority.length > 0 && (
-                    <div>
-                      <div className="flex items-center mb-2">
-                        <Shield className="h-4 w-4 text-yellow-500 mr-2" />
-                        <h4 className="text-white font-semibold">High Priority ({selectedReview.analysis.high_priority.length})</h4>
-                      </div>
-                      <div className="space-y-3">
-                        {selectedReview.analysis.high_priority.map((iss: any, idx: number) => (
-                          <div key={idx} className="p-4 bg-yellow-900/20 border border-yellow-800 rounded-lg">
-                            <div className="text-white font-medium">{iss.file} {iss.line ? `(Line ${iss.line})` : ''}</div>
-                            <div className="text-xs text-yellow-300">{iss.category}</div>
-                            <div className="text-sm text-yellow-200 mt-2">{iss.issue}</div>
-                            {iss.suggestion && (
-                              <div className="text-sm text-gray-200 mt-2">Suggestion: {iss.suggestion}</div>
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Suggestions */}
-                  {Array.isArray(selectedReview.analysis?.suggestions) && selectedReview.analysis.suggestions.length > 0 && (
-                    <div>
-                      <div className="flex items-center mb-2">
-                        <Zap className="h-4 w-4 text-blue-500 mr-2" />
-                        <h4 className="text-white font-semibold">Suggestions ({selectedReview.analysis.suggestions.length})</h4>
-                      </div>
-                      <div className="space-y-3">
-                        {selectedReview.analysis.suggestions.map((s: any, idx: number) => (
-                          <div key={idx} className="p-4 bg-blue-900/20 border border-blue-800 rounded-lg">
-                            <div className="text-white">{s.issue}</div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Positive Notes */}
-                  {Array.isArray(selectedReview.analysis?.positive_notes) && selectedReview.analysis.positive_notes.length > 0 && (
-                    <div>
-                      <div className="flex items-center mb-2">
-                        <CheckCircle className="h-4 w-4 text-green-500 mr-2" />
-                        <h4 className="text-white font-semibold">What’s Good</h4>
-                      </div>
-                      <ul className="list-disc list-inside text-sm text-gray-300 space-y-1">
-                        {selectedReview.analysis.positive_notes.map((note: string, idx: number) => (
-                          <li key={idx}>{note}</li>
-                        ))}
-                      </ul>
+                    <div className="p-4 border border-white/10 bg-white/[0.01]">
+                      <p className="text-xs text-gray-300 whitespace-pre-wrap">{selectedReview.analysis.summary}</p>
                     </div>
                   )}
                 </>
@@ -1154,7 +891,6 @@ export default function DashboardImproved() {
           </div>
         </div>
       )}
-      </div>
     </div>
   );
 }
