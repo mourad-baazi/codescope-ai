@@ -560,7 +560,10 @@ router.post('/repositories/select', async (req, res) => {
       .delete()
       .eq('user_id', user_id);
     
-    if (deleteError) throw deleteError;
+    if (deleteError) {
+      console.error('[Repositories Select] Delete error:', deleteError);
+      throw new Error(`Database error deleting old repos: ${deleteError.message}`);
+    }
     
     // Insert selected repositories
     if (repositories.length > 0) {
@@ -585,9 +588,12 @@ router.post('/repositories/select', async (req, res) => {
       
       const { error: insertError } = await supabase
         .from('github_repositories')
-        .insert(repoInserts);
+        .upsert(repoInserts);
       
-      if (insertError) throw insertError;
+      if (insertError) {
+        console.error('[Repositories Select] Upsert error:', insertError);
+        throw new Error(`Database error saving repositories: ${insertError.message}`);
+      }
       
       // Create webhooks for the selected repositories
       const webhookUrl = `${process.env.FRONTEND_URL || 'https://your-domain.com'}/api/webhook/github`;
@@ -615,17 +621,20 @@ router.post('/repositories/select', async (req, res) => {
       }
     }
     
-    // Update user onboarding status
+    // Upsert user onboarding status so it succeeds even if row does not pre-exist
     const { error: onboardingError } = await supabase
       .from('user_onboarding')
-      .update({
+      .upsert({
+        user_id: user_id,
         step: 'setup_complete',
         repos_selected: true,
         updated_at: new Date().toISOString()
-      })
-      .eq('user_id', user_id);
+      }, { onConflict: 'user_id' });
     
-    if (onboardingError) throw onboardingError;
+    if (onboardingError) {
+      console.error('[Repositories Select] Onboarding update error:', onboardingError);
+      throw new Error(`Database error updating onboarding: ${onboardingError.message}`);
+    }
     
     res.json({ 
       success: true, 
@@ -634,7 +643,10 @@ router.post('/repositories/select', async (req, res) => {
     });
   } catch (error) {
     console.error('Error saving selected repositories:', error);
-    res.status(500).json({ error: 'Failed to save selected repositories' });
+    res.status(500).json({ 
+      error: 'Failed to save selected repositories',
+      details: error?.message || String(error)
+    });
   }
 });
 
@@ -647,18 +659,21 @@ router.post('/setup/complete', async (req, res) => {
       return res.status(400).json({ error: 'User ID is required' });
     }
     
-    // Update user onboarding status
+    // Upsert user onboarding status
     const { error: onboardingError } = await supabase
       .from('user_onboarding')
-      .update({
+      .upsert({
+        user_id,
         step: 'completed',
         setup_completed: true,
         completed_at: new Date().toISOString(),
         updated_at: new Date().toISOString()
-      })
-      .eq('user_id', user_id);
+      }, { onConflict: 'user_id' });
     
-    if (onboardingError) throw onboardingError;
+    if (onboardingError) {
+      console.error('[Setup Complete] Onboarding update error:', onboardingError);
+      throw new Error(`Database error completing setup: ${onboardingError.message}`);
+    }
     
     res.json({ 
       success: true,
@@ -666,7 +681,10 @@ router.post('/setup/complete', async (req, res) => {
     });
   } catch (error) {
     console.error('Error completing setup:', error);
-    res.status(500).json({ error: 'Failed to complete setup' });
+    res.status(500).json({ 
+      error: 'Failed to complete setup',
+      details: error?.message || String(error)
+    });
   }
 });
 

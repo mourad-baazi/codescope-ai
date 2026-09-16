@@ -119,13 +119,14 @@ export default function SelectRepos() {
       });
 
       if (!response.ok) {
-        throw new Error('Failed to save selected repositories');
+        const data = await response.json().catch(() => ({}));
+        throw new Error(data.details || data.error || 'Failed to save selected repositories');
       }
 
       setLocation('/onboarding/setup-complete');
-    } catch (error) {
-      console.error('Error saving repositories:', error);
-      setError('Failed to save selected repositories. Please try again.');
+    } catch (err: any) {
+      console.error('Error saving repositories:', err);
+      setError(err?.message || 'Failed to save selected repositories. Please try again.');
     } finally {
       setIsSaving(false);
     }
