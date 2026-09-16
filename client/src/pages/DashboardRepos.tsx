@@ -1,3 +1,4 @@
+import { Link } from "wouter";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { GitBranch, Plus, Settings, ExternalLink } from "lucide-react";

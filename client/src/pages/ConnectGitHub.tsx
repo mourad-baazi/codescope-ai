@@ -82,11 +82,11 @@ export default function ConnectGitHub() {
         <nav className="flex items-center justify-between max-w-7xl mx-auto px-6 py-6 border-b border-white/10">
           <div className="flex items-center gap-6">
             <button
-              onClick={() => setLocation('/onboarding/welcome')}
-              className="flex items-center gap-2 text-gray-500 hover:text-white transition-colors font-mono text-sm"
+              onClick={() => setLocation('/dashboard')}
+              className="flex items-center gap-2 text-gray-500 hover:text-white transition-colors font-mono text-sm cursor-pointer"
             >
-              <ArrowLeft className="h-4 w-4" />
-              <span>Back</span>
+              <ArrowLeft className="h-4 w-4 text-primary" />
+              <span>← Back to Dashboard</span>
             </button>
             <Link href="/">
               <span className="text-white font-bold text-xl font-mono tracking-tight cursor-pointer hover:text-primary transition-colors">CodeScopeAI</span>

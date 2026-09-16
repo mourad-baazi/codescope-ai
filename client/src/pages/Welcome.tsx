@@ -51,6 +51,11 @@ export default function Welcome() {
           </Link>
 
           <div className="flex items-center gap-4">
+            <Link href="/dashboard">
+              <span className="text-gray-400 hover:text-white font-mono text-xs uppercase tracking-wider flex items-center gap-1.5 cursor-pointer py-1 px-3 border border-white/10 hover:border-white/30 transition-all">
+                Dashboard
+              </span>
+            </Link>
             <Link href="/">
               <span className="text-gray-400 hover:text-white font-mono text-xs uppercase tracking-wider flex items-center gap-1.5 cursor-pointer py-1 px-3 border border-white/10 hover:border-white/30 transition-all">
                 <Home className="h-3.5 w-3.5 text-primary" />
