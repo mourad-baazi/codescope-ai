@@ -1,5 +1,5 @@
 # CodeScopeAI
-
+Website is live at : https://vicode-blush.vercel.app/ if you want to check it.
 > An AI-powered code review tool that plugs into your GitHub repos, catches bugs before they hit production, and actually explains what's wrong — not just that something *is* wrong.
 
 ---
