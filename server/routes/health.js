@@ -6,20 +6,19 @@ const router = Router();
 /**
  * GET /api/health
  * Returns the health status of the application and database connectivity.
- * Used by the frontend DatabaseStatus component to show a live indicator.
  */
 router.get('/', async (_req, res) => {
   const startTime = Date.now();
   
-  let databaseStatus: 'connected' | 'disconnected' = 'disconnected';
+  let databaseStatus = 'disconnected';
   let latencyMs = 0;
-  let error: string | undefined;
+  let error;
 
   try {
-    const supabaseUrl = process.env.SUPABASE_URL;
-    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    const supabaseUrl = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || 'https://placeholder.supabase.co';
+    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || 'placeholder-key';
 
-    if (!supabaseUrl || !supabaseKey) {
+    if (!process.env.SUPABASE_URL && !process.env.VITE_SUPABASE_URL) {
       throw new Error('Missing Supabase credentials');
     }
 
@@ -31,19 +30,15 @@ router.get('/', async (_req, res) => {
     });
 
     const queryPromise = supabase.rpc('pg_backend_pid').then(({ error: queryError }) => {
-      // If rpc doesn't exist, fallback to a simple table query
       if (queryError) {
-        // Try a simple select from any table - just need connectivity proof
         return supabase.from('subscriptions').select('id').limit(1);
       }
       return { error: null };
     });
 
-    const result = await Promise.race([queryPromise, timeoutPromise]) as any;
+    const result = await Promise.race([queryPromise, timeoutPromise]);
     
     if (result?.error) {
-      // Even if the query "fails" (e.g. table not found), the fact that Supabase
-      // responded means the database IS connected. We only care about network/auth failures.
       const errorCode = result.error.code;
       const isConnectionError = ['PGRST301', 'PGRST000', 'ERR_CONNECTION'].some(
         code => errorCode?.includes(code)
@@ -52,12 +47,11 @@ router.get('/', async (_req, res) => {
       if (isConnectionError) {
         throw new Error(result.error.message);
       }
-      // Non-connection errors mean the DB IS reachable
       databaseStatus = 'connected';
     } else {
       databaseStatus = 'connected';
     }
-  } catch (err: any) {
+  } catch (err) {
     databaseStatus = 'disconnected';
     error = err.message || 'Unknown error';
   }

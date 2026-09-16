@@ -1,4 +1,3 @@
-import 'dotenv/config';
 import express, { type Request, Response, NextFunction } from 'express';
 import webhookRouter from '../server/routes/webhook.js';
 import reviewsRouter from '../server/routes/reviews.js';
