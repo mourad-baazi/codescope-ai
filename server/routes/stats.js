@@ -4,10 +4,9 @@ import { createClient } from '@supabase/supabase-js';
 const router = express.Router();
 
 // Initialize Supabase client
-const supabase = createClient(
-  process.env.VITE_SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_ROLE_KEY
-);
+const supabaseUrl = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || 'https://placeholder.supabase.co';
+const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || 'placeholder-key';
+const supabase = createClient(supabaseUrl, supabaseKey);
 
 /**
  * Get aggregate statistics
