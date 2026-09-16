@@ -11,7 +11,7 @@ import {
 import { supabase } from '../config/supabase.js';
 
 const anthropic = new Anthropic({
-  apiKey: process.env.ANTHROPIC_API_KEY,
+  apiKey: process.env.ANTHROPIC_API_KEY || 'placeholder-anthropic-key',
 });
 
 const MAX_LINES = 1000; // Cost control

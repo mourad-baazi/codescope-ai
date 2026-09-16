@@ -1,8 +1,8 @@
 import { Octokit } from '@octokit/rest';
 
-const octokit = new Octokit({
-  auth: process.env.GITHUB_TOKEN,
-});
+const octokit = new Octokit(
+  process.env.GITHUB_TOKEN ? { auth: process.env.GITHUB_TOKEN } : {}
+);
 
 /**
  * Get pull request files with diff
