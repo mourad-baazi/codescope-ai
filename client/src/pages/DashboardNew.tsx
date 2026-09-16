@@ -444,6 +444,48 @@ export default function DashboardImproved() {
           </Alert>
         )}
 
+        {/* GitHub Disconnected Callout Banner */}
+        {!dashboardData.installation && (
+          <div className="border border-amber-500/40 bg-amber-500/10 p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <AlertTriangle className="h-4 w-4 text-primary animate-pulse" />
+                <span className="text-xs font-mono uppercase tracking-widest font-bold text-primary">// GITHUB INTEGRATION REQUIRED</span>
+              </div>
+              <h3 className="text-lg font-bold text-white">Connect GitHub to Start AI Code Reviews</h3>
+              <p className="text-xs text-gray-400">
+                Authorize CodeScopeAI to access your repositories and select which repos to monitor for automated pull request reviews.
+              </p>
+            </div>
+            <Link href="/onboarding/welcome">
+              <Button className="bg-primary hover:bg-primary/80 text-black font-mono text-xs uppercase font-bold tracking-wider rounded-none px-6 py-3 whitespace-nowrap border-b-2 border-primary/60 hover:border-primary">
+                Connect GitHub Account →
+              </Button>
+            </Link>
+          </div>
+        )}
+
+        {/* GitHub Connected but No Repos Monitored Banner */}
+        {dashboardData.installation && dashboardData.repositories.length === 0 && (
+          <div className="border border-white/10 bg-white/[0.02] p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <GitBranch className="h-4 w-4 text-primary" />
+                <span className="text-xs font-mono uppercase tracking-widest font-bold text-primary">// NO REPOSITORIES MONITORED</span>
+              </div>
+              <h3 className="text-lg font-bold text-white">Select Repositories for AI Scanning</h3>
+              <p className="text-xs text-gray-400">
+                GitHub account @{dashboardData.installation.account_login} connected. Select which repositories CodeScopeAI should review.
+              </p>
+            </div>
+            <Link href="/onboarding/select-repos">
+              <Button className="bg-primary hover:bg-primary/80 text-black font-mono text-xs uppercase font-bold tracking-wider rounded-none px-6 py-3 whitespace-nowrap border-b-2 border-primary/60 hover:border-primary">
+                Select Repositories →
+              </Button>
+            </Link>
+          </div>
+        )}
+
         {/* User Plan & Usage Banner */}
         <div className="border border-white/10 p-6 bg-white/[0.01]">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">

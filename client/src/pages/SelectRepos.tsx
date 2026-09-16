@@ -294,10 +294,10 @@ export default function SelectRepos() {
         <div className="flex justify-between items-center">
           <Button 
             variant="ghost" 
-            onClick={() => setLocation('/onboarding/connect-github')}
+            onClick={() => setLocation('/dashboard')}
             className="text-gray-500 hover:text-white rounded-none font-mono text-xs"
           >
-            &larr; Back
+            ← Back to Dashboard
           </Button>
           
           <div className="flex items-center gap-4">
