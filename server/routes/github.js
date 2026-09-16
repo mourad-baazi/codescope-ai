@@ -369,7 +369,10 @@ router.get('/callback', async (req, res) => {
     return res.redirect('/onboarding/select-repos');
   } catch (error) {
     console.error('Error handling GitHub GET callback:', error);
-    return res.status(500).json({ error: 'Failed to process GitHub installation' });
+    return res.status(500).json({ 
+      error: 'Failed to process GitHub installation',
+      details: error.message || String(error)
+    });
   }
 });
 
@@ -489,7 +492,10 @@ router.post('/callback', async (req, res) => {
     });
   } catch (error) {
     console.error('Error handling GitHub callback:', error);
-    res.status(500).json({ error: 'Failed to process GitHub installation' });
+    res.status(500).json({ 
+      error: 'Failed to process GitHub installation',
+      details: error.message || String(error)
+    });
   }
 });
 
