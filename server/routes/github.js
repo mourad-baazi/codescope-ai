@@ -252,7 +252,7 @@ router.get('/auth-url', async (req, res) => {
     const authUrl = `https://github.com/apps/${slug}/installations/new?state=${state}`;
     
     res.json({ auth_url: authUrl });
-  } catch (error: any) {
+  } catch (error) {
     console.error('Error generating GitHub auth URL:', error);
     res.status(500).json({ 
       error: 'Failed to generate auth URL',
@@ -374,7 +374,7 @@ router.get('/callback', async (req, res) => {
 
     // Redirect to next step in onboarding
     return res.redirect('/onboarding/select-repos');
-  } catch (error: any) {
+  } catch (error) {
     console.error('Error handling GitHub GET callback:', error);
     return res.status(500).json({ 
       error: 'Failed to process GitHub installation',
